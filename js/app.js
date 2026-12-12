@@ -1,0 +1,384 @@
+// 01 — Importações e estado geral da aplicação.
+import { objects, keys, renderScene } from './scene.js';
+import { unlockAudio, toggleAudio, setVolume, playNote } from './audio.js';
+import { content, quickOrder, tutorial as lines } from './content.js';
+import { playIntro, stopIntro } from './intro.js';
+
+// Atalho para document.getElementById.
+const $ = id => document.getElementById(id);
+const intro = $('intro');
+const tutorial = $('tutorial');
+const panel = $('panel');
+const game = $('game');
+const professional = $('professional');
+
+const held = new Set();       // Direções pressionadas.
+const visited = new Set();    // Objetos explorados (sem repetições).
+let x = 500, y = 388;        // Posição inicial dos pés da personagem.
+let step = 0;
+let lastTime = 0;
+let previousKey = -1;
+let near = null;
+let wasNearButterfly = false;
+let timer;
+let typing = false;
+let activeQuickSection = 'about';
+
+const store = {
+    get(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, value); } catch { /* Armazenamento indisponível. */ }
+    }
+};
+const direction = {
+    w: 'up', arrowup: 'up', s: 'down', arrowdown: 'down',
+    a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right'
+};
+
+// 02 — Navegação entre a abertura, o jogo e o modo profissional.
+function clearMovement() {
+    held.clear();
+}
+function active() {
+    return intro.hidden && !tutorial.open && !panel.open && !game.hidden;
+}
+function setMode(pro) {
+    clearMovement();
+    setSettings(false);
+    stopIntro();
+    intro.hidden = true;
+    $('hud').inert = false;
+    $('main').inert = false;
+    game.hidden = pro;
+    professional.hidden = !pro;
+    if (tutorial.open) {
+        clearInterval(timer);
+        clearHighlights();
+        tutorial.close();
+    }
+    if (panel.open) panel.close();
+    if (pro) {
+        renderQuickSection(activeQuickSection);
+        $('back-game').focus();
+    } else {
+        $('scene').focus();
+    }
+}
+function showIntro() {
+    setMode(false);
+    intro.hidden = false;
+    $('hud').inert = true;
+    $('main').inert = true;
+    playIntro();
+}
+
+// 03 — Tutorial RPG: cada fala é uma posição no array lines.
+function showTutorial() {
+    setMode(false);
+    step = 0;
+    tutorial.showModal();
+    showLine();
+    $('next').focus();
+}
+// A ordem acompanha as nove falas de content.js.
+const tutorialTargets = [
+    '#player', '#obj-memories', '#player', '.key-tile',
+    '#obj-projects, #obj-awards, #obj-hobbies', '#obj-projects',
+    '#audio, #settings', '#quick', '#player'
+];
+
+function clearHighlights() {
+    document.querySelectorAll('.guided').forEach(item => item.classList.remove('guided'));
+}
+
+function showLine() {
+    clearInterval(timer);
+    const line = lines[step];
+    clearHighlights();
+    document.querySelectorAll(tutorialTargets[step]).forEach(item => item.classList.add('guided'));
+    $('dialogue').dataset.line = line;
+    $('spoken-line').textContent = line;
+    let i = 0;
+    typing = true;
+    $('typed-line').textContent = '';
+    $('tutorial-count').textContent = `${step+1}/${lines.length}`;
+    $('prev').disabled = step === 0;
+    $('next').textContent = step === lines.length-1 ? 'Explorar ▸' : 'Continuar ▸';
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        $('typed-line').textContent = line;
+        typing = false;
+        return;
+    }
+    timer = setInterval(() => {
+        i += 1;
+        $('typed-line').textContent = line.slice(0, i);
+        if (i >= line.length) {
+            clearInterval(timer);
+            typing = false;
+        }
+    }, 17);
+}
+function finishTutorial() {
+    clearHighlights();
+    clearInterval(timer);
+    typing = false;
+    store.set('naju-tutorial', 'done');
+    tutorial.close();
+    clearMovement();
+}
+function advance() {
+    // Um clique durante a digitação completa o texto; o próximo avança.
+    if (typing) {
+        clearInterval(timer);
+        $('typed-line').textContent = lines[step];
+        typing = false;
+        return;
+    }
+    if (step === lines.length-1) {
+        finishTutorial();
+    } else {
+        step++;
+        showLine();
+    }
+}
+
+// 04 — Painéis dos objetos interativos.
+function openObject(id) {
+    if (!content[id] || !active()) return;
+    clearMovement();
+    visited.add(id);
+    $('progress').textContent = `${visited.size} de ${objects.length} objetos explorados`;
+    $('panel-title').textContent = content[id].title;
+    // O HTML vem apenas do arquivo local content.js, não de entradas externas.
+    $('panel-content').innerHTML = content[id].html;
+    panel.showModal();
+    $('close').focus();
+}
+
+// 05 — Acesso rápido: cria o menu e exibe apenas uma seção por vez.
+function renderQuickNav() {
+    $('quick-nav').innerHTML = quickOrder.map(id => {
+        const item = content[id];
+        return `<button class="quick-tab" data-section="${id}" type="button">
+            <span class="quick-tab-icon" aria-hidden="true">${item.icon}</span>
+            <span class="quick-tab-text">${item.title}</span>
+        </button>`;
+    }).join('');
+    $('quick-nav').querySelectorAll('.quick-tab').forEach(button => {
+        button.addEventListener('click', () => {
+            renderQuickSection(button.dataset.section);
+            $('quick-title').focus();
+        });
+    });
+}
+function renderQuickSection(id) {
+    const item = content[id];
+    if (!item || !quickOrder.includes(id)) return;
+    activeQuickSection = id;
+    $('quick-kicker').textContent = item.title.toUpperCase();
+    $('quick-title').textContent = item.title;
+    $('quick-subtitle').textContent = item.summary || '';
+    $('quick-body').innerHTML = item.html;
+    $('quick-nav').querySelectorAll('.quick-tab').forEach(button => {
+        const selected = button.dataset.section === id;
+        button.classList.toggle('is-active', selected);
+        if (selected) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+    });
+}
+
+// 06 — Eventos de botões, diálogos e áudio.
+// O navegador recebe o gesto de entrada antes do primeiro passo musical.
+$('start').onclick = () => {
+    unlockAudio();
+    showTutorial();
+};
+$('quick').onclick = () => setMode(true);
+$('intro-quick').onclick = () => setMode(true);
+$('back-game').onclick = () => {
+    unlockAudio();
+    setMode(false);
+};
+$('help').onclick = () => {
+    unlockAudio();
+    showTutorial();
+};
+$('home').onclick = event => { event.preventDefault(); showIntro(); };
+$('skip').onclick = finishTutorial;
+$('prev').onclick = () => { if (step > 0) { step--; showLine(); } };
+$('next').onclick = advance;
+$('dialogue').onclick = advance;
+$('close').onclick = () => panel.close();
+
+tutorial.addEventListener('cancel', event => {
+    event.preventDefault();
+    finishTutorial();
+});
+panel.addEventListener('click', event => {
+    if (event.target === panel) panel.close();
+    const note = event.target.closest('[data-note]');
+    if (note) playNote(Number(note.dataset.note));
+});
+for (const dialog of [tutorial, panel]) {
+    dialog.addEventListener('close', () => {
+        if (active()) $('scene').focus();
+    });
+}
+$('audio').onclick = () => {
+    const on = toggleAudio();
+    $('audio').title = on ? 'Silenciar' : 'Ativar som';
+    $('audio').setAttribute('aria-pressed', String(on));
+    if (active()) $('scene').focus();
+};
+// Painel não modal. As setas ajustam o controle de volume enquanto ele tem foco.
+function setSettings(open) {
+    $('settings').setAttribute('aria-expanded', String(open));
+    $('sound-options').hidden = !open;
+    if (open) {
+        clearMovement();
+        $('volume').focus();
+    }
+}
+
+$('settings').onclick = () => setSettings($('sound-options').hidden);
+function dismissSettings(event) {
+    if (!$('sound-options').hidden && !event.target.closest('.settings')) setSettings(false);
+}
+document.addEventListener('pointerdown', dismissSettings);
+document.addEventListener('focusin', dismissSettings);
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !$('sound-options').hidden) {
+        setSettings(false);
+        $('settings').focus();
+    }
+});
+
+const saved = store.get('naju-volume');
+if (saved !== null && Number.isFinite(Number(saved))) $('volume').value = saved;
+setVolume(Number($('volume').value)/100);
+$('volume').oninput = () => {
+    setVolume(Number($('volume').value)/100);
+    store.set('naju-volume', $('volume').value);
+};
+
+// 07 — Controles de teclado e toque.
+window.addEventListener('keydown', event => {
+    if (tutorial.open && event.key === 'Enter' && !['BUTTON','A','INPUT'].includes(document.activeElement?.tagName)) {
+        event.preventDefault();
+        advance();
+        return;
+    }
+    if (!active() || ['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName)) return;
+    const key = event.key.toLowerCase();
+    const d = direction[key];
+    if (d) {
+        // WASD funciona mesmo após clicar no HUD; setas continuam livres em inputs.
+        event.preventDefault();
+        held.add(d);
+    }
+    if (key === 'e' && !event.repeat && near) {
+        event.preventDefault();
+        openObject(near.id);
+    }
+});
+window.addEventListener('keyup', event => held.delete(direction[event.key.toLowerCase()]));
+window.addEventListener('blur', clearMovement);
+document.addEventListener('visibilitychange', clearMovement);
+$('scene').addEventListener('pointerdown', event => {
+    if (!event.target.closest('.object')) $('scene').focus();
+});
+for (const button of document.querySelectorAll('[data-dir]')) {
+    button.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        button.setPointerCapture(event.pointerId);
+        held.add(button.dataset.dir);
+    });
+    for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        button.addEventListener(eventName, () => held.delete(button.dataset.dir));
+    }
+}
+$('interact').onclick = () => { if (near) openObject(near.id); };
+
+// 08 — Movimento e colisões.
+function canWalk(X, Y) {
+    if (X < 22 || X > 978 || Y < 245 || Y > 575) return false;
+    return !objects.some(o => o.solid &&
+        Y > o.y+Math.max(0, o.h-50) && Y < o.y+o.h+12 &&
+        X > o.x-12 && X < o.x+o.w+12);
+}
+function movePlayer(dt, t) {
+    let dx = Number(held.has('right')) - Number(held.has('left'));
+    let dy = Number(held.has('down')) - Number(held.has('up'));
+    // Normalização: andar na diagonal não aumenta a velocidade.
+    const length = Math.hypot(dx, dy) || 1;
+    dx = dx/length*150*dt;
+    dy = dy/length*150*dt;
+    if (canWalk(x+dx, y)) x += dx;
+    if (canWalk(x, y+dy)) y += dy;
+    $('player').setAttribute('transform', `translate(${x} ${y})`);
+    const swing = (dx || dy) && !matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.sin(t/80)*2 : 0;
+    $('leg1').setAttribute('transform', `translate(0 ${swing})`);
+    $('leg2').setAttribute('transform', `translate(0 ${-swing})`);
+}
+
+// 09 — Detecta a tecla musical sob os pés da personagem.
+function checkMusicalKey() {
+    const k = keys.findIndex(key => x >= key.x && x < key.x+key.w && y >= key.y && y < key.y+key.h);
+    if (k === previousKey) return;
+    if (previousKey >= 0) document.querySelector(`[data-key="${previousKey}"]`)?.classList.remove('played');
+    if (k >= 0) {
+        document.querySelector(`[data-key="${k}"]`)?.classList.add('played');
+        playNote(keys[k].midi);
+    }
+    previousKey = k;
+}
+
+// 10 — Detecta o objeto mais próximo e a borboleta.
+function checkNearbyObjects() {
+    let nearest = null;
+    let distance = Infinity;
+    for (const o of objects) {
+        const d = Math.hypot(x-(o.x+o.w/2), y-(o.y+o.h));
+        if (d < 105 && d < distance) {
+            distance = d;
+            nearest = o;
+        }
+    }
+    if (nearest !== near) {
+        if (near) $('obj-'+near.id).classList.remove('near');
+        near = nearest;
+        if (near) $('obj-'+near.id).classList.add('near');
+        $('hint').textContent = near ? `E — Explorar ${near.label}` : 'WASD / setas · E para explorar';
+    }
+    const closeToButterfly = Math.hypot(x-950, y-240) < 125;
+    if (closeToButterfly && !wasNearButterfly) {
+        const butterfly = $('butterfly');
+        butterfly.classList.remove('fly');
+        butterfly.getBoundingClientRect();
+        butterfly.classList.add('fly');
+    }
+    wasNearButterfly = closeToButterfly;
+}
+
+// 11 — Loop do jogo: dt representa os segundos desde o quadro anterior.
+function frame(time) {
+    const dt = Math.min((time-lastTime)/1000, 0.04);
+    lastTime = time;
+    if (active() && !document.hidden) {
+        movePlayer(dt, time);
+        checkMusicalKey();
+        checkNearbyObjects();
+    }
+    requestAnimationFrame(frame);
+}
+
+// 12 — Inicialização. As funções acima são executadas a partir daqui.
+renderScene(openObject);
+renderQuickNav();
+renderQuickSection(activeQuickSection);
+$('player').setAttribute('transform', `translate(${x} ${y})`);
+showIntro();
+requestAnimationFrame(frame);

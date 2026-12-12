@@ -1,0 +1,11 @@
+# Materiais privados e referências
+privado/
+referencias/
+.env
+
+# Arquivos compactados
+*.zip
+
+# Arquivos temporários
+Thumbs.db
+.DS_Store

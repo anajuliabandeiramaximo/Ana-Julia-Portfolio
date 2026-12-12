@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100e17">
+    <title>Portfólio da Naju</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Barra superior do jogo (HUD) -->
+    <header class="hud" id="hud">
+        <a class="brand" href="#" id="home" title="Rever abertura">
+            <svg viewBox="0 0 28 20" aria-hidden="true">
+                <path fill="#9674d4" d="M2 1h21v14l4 2v2H4l-3-2V2h1Z"/>
+                <path fill="currentColor" d="M2 0h20v1h1v13h1v1h2v1h2v2H5v-1H2v-2H1V1h1Z"/>
+                <path fill="#211b30" d="M3 2h18v11H3zM5 14h16v1h2v1H6z"/>
+                <path fill="#513667" d="M13 3h4v2h-2v2h-2v2h-2v2H7V9h2V7h2V5h2Z"/>
+                <path fill="#d8c5fa" d="M11 16h5v1h-5z"/>
+            </svg>
+            Portfólio da Naju
+        </a>
+        <nav aria-label="Controles">
+            <button id="quick" type="button" aria-label="Acesso rápido" title="Acesso rápido">
+                <svg viewBox="0 0 10 10" aria-hidden="true">
+                    <path fill="currentColor" d="M0 0h4v4H0zM6 0h4v4H6zM0 6h4v4H0zM6 6h4v4H6z"/>
+                </svg>
+                <span>Acesso rápido</span>
+            </button>
+            <button id="audio" type="button" aria-pressed="true" aria-label="Som" title="Silenciar">
+                <svg viewBox="0 0 22 18" aria-hidden="true">
+                    <path fill="currentColor" d="M0 6h4V5h2V3h2V2h2v14H8v-1H6v-2H4v-1H0Z"/>
+                    <g stroke="currentColor" stroke-width="2" fill="none">
+                        <path class="muted" d="M14 6l6 6m0-6-6 6"/>
+                        <path class="waves" d="M13 5q5 4 0 8M16 2q9 7 0 14"/>
+                    </g>
+                </svg>
+            </button>
+            <div class="settings">
+                <button id="settings" type="button" aria-label="Configurações de volume"
+                    aria-controls="sound-options" aria-expanded="false" title="Configurações de volume">
+                    <svg viewBox="0 0 18 18" aria-hidden="true">
+                        <path fill="currentColor" fill-rule="evenodd"
+                            d="M7 0h4v2h2V1h2v2h2v2h-1v2h2v4h-2v2h1v2h-2v2h-2v-1h-2v2H7v-2H5v1H3v-2H1v-2h1v-2H0V7h2V5H1V3h2V1h2v1h2ZM6 6v6h6V6Z"/>
+                    </svg>
+                </button>
+                <label class="volume" id="sound-options" hidden>
+                    Volume
+                    <input id="volume" type="range" min="0" max="100" value="25" aria-label="Volume">
+                </label>
+            </div>
+            <button id="help" type="button" aria-label="Rever tutorial" title="Rever tutorial">?</button>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- Modo exploração: escritório, personagem e controles -->
+        <section id="game" aria-label="Escritório virtual">
+            <div class="room" id="room">
+                <svg id="scene" tabindex="-1" viewBox="0 0 1000 600"
+                    role="group" aria-label="Escritório explorável. Use WASD ou as setas para movimentar a personagem."></svg>
+                <div class="hint" id="hint" aria-live="polite">WASD / setas · E para explorar</div>
+            </div>
+            <div class="game-footer">
+                <span>✧ Cada passo, uma nova nota.</span>
+                <span id="progress">0 objetos explorados</span>
+            </div>
+            <div class="dpad" aria-label="Controles de movimento">
+                <button data-dir="up" aria-label="Cima">↑</button>
+                <div>
+                    <button data-dir="left" aria-label="Esquerda">←</button>
+                    <button id="interact" aria-label="Interagir">E</button>
+                    <button data-dir="right" aria-label="Direita">→</button>
+                </div>
+                <button data-dir="down" aria-label="Baixo">↓</button>
+            </div>
+        </section>
+
+        <!-- Modo profissional: menu lateral + uma seção por vez -->
+        <section id="professional" hidden>
+            <div class="professional-shell">
+                <aside class="quick-sidebar">
+                    <p class="eyebrow">MODO PROFISSIONAL</p>
+                    <h1>Ana Julia Bandeira Maximo</h1>
+                    <p class="quick-intro">Entre notas, códigos e infinitas possibilidades.</p>
+                    <button id="back-game">← Voltar ao escritório</button>
+                    <nav id="quick-nav" class="quick-nav" aria-label="Seções do acesso rápido"></nav>
+                </aside>
+                <section class="quick-view" aria-labelledby="quick-title">
+                    <header class="quick-view-header">
+                        <p class="eyebrow">PORTFÓLIO / <span id="quick-kicker">SEÇÃO</span></p>
+                        <h2 id="quick-title" tabindex="-1">Sobre mim</h2>
+                        <p id="quick-subtitle" class="quick-subtitle"></p>
+                    </header>
+                    <div id="quick-body" class="quick-body"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- 04 — Abertura cinematográfica: o escritório aparece atrás da interface -->
+    <section id="intro" class="intro" aria-labelledby="intro-title">
+        <div class="stars" aria-hidden="true"></div>
+        <button id="skip-intro" class="skip-intro" type="button" hidden>
+            Pular animação ▸
+        </button>
+        <div class="intro-content" id="intro-content">
+            <div class="intro-gem" aria-hidden="true">
+                <svg viewBox="0 0 48 70" width="42" height="62">
+                    <path d="M24 2 45 35 24 68 3 35Z" fill="#65D64E"/>
+                    <path d="M24 2 24 68 3 35Z" fill="#299D39"/>
+                    <path d="M24 2 45 35 24 35Z" fill="#B2FF9C"/>
+                    <path d="M24 35 45 35 24 68Z" fill="#48B93C"/>
+                </svg>
+            </div>
+            <p class="eyebrow">✦ UM PEQUENO UNIVERSO INTERATIVO ✦</p>
+            <h1 id="intro-title">Bem-vindo(a) ao meu portfólio!</h1>
+            <h2>Ana Julia Bandeira Maximo</h2>
+            <p>Entre notas, códigos e infinitas possibilidades.</p>
+            <div class="actions">
+                <button class="primary" id="start">Explorar meu universo ▸</button>
+                <button id="intro-quick">Acesso rápido</button>
+            </div>
+            <p class="small">Uma experiência em desenvolvimento · versão 0.4 · Marco B</p>
+        </div>
+    </section>
+
+    <!-- Tutorial RPG. Retrato vetorial provisório -->
+    <dialog id="tutorial" class="tutorial" aria-label="Tutorial de exploração">
+        <img class="portrait" src="assets/portraits/naju-provisoria.svg" alt="">
+        <div class="dialog-body">
+            <p class="speaker">NAJU <span aria-hidden="true">♡</span></p>
+            <p id="dialogue" aria-hidden="true"><span id="typed-line"></span></p>
+            <span class="sr-only" id="spoken-line" role="status"></span>
+            <div class="actions">
+                <span id="tutorial-count"></span>
+                <button id="prev">Voltar</button>
+                <button id="skip">Pular</button>
+                <button id="next" autofocus>Continuar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Janela reutilizada por todos os objetos interativos -->
+    <dialog id="panel" class="panel" aria-labelledby="panel-title">
+        <div class="panel-top">
+            <h2 id="panel-title"></h2>
+            <button id="close" aria-label="Fechar painel">×</button>
+        </div>
+        <div id="panel-content"></div>
+    </dialog>
+
+    <!-- Carrega os módulos JavaScript -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

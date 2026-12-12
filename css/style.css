@@ -1,0 +1,1132 @@
+/* 01 — Paleta oficial e estilos gerais */
+
+:root {
+    --bg: #100E17;
+    --surface: #211B30;
+    --accent: #9674D4;
+    --lav: #D8C5FA;
+    --white: #F8F5FF;
+    --muted: #bcb0ce;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font: 16px/1.65 system-ui, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: var(--lav);
+    text-underline-offset: 3px;
+}
+
+button {
+    background: #302641;
+    color: var(--white);
+    border: 1px solid #8065ad;
+    border-radius: 5px;
+    padding: .6rem .9rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover, button:focus-visible {
+    border-color: var(--white);
+    background: #503969;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 3px solid var(--lav);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    border-color: var(--lav);
+}
+
+.primary:hover {
+    background: var(--lav);
+    color: var(--bg);
+}
+
+.eyebrow {
+    font: 12px/1.5 monospace;
+    letter-spacing: 2px;
+    color: var(--lav);
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* 02 — HUD: barra de controles inspirada na arte aprovada */
+
+@font-face {
+    font-family: "Pixelify Sans";
+    src: url("../assets/fonts/PixelifySans.ttf") format("truetype");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --pixel: "Pixelify Sans", monospace;
+    --hud-height: clamp(54px, 6.4dvh, 70px);
+    --rim: #e5b8ff;
+}
+
+.hud, .hud nav, .brand, .hud button, .volume {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1vw, 18px);
+}
+
+.hud {
+    position: relative;
+    z-index: 2;
+    justify-content: space-between;
+    padding-inline: 1.6vw;
+    height: var(--hud-height);
+    font: 500 clamp(17px, 1.35vw, 24px)/1 var(--pixel);
+    background: linear-gradient(100deg, #190e23, var(--surface), #190e23);
+    border-bottom: 3px solid #b57ad8;
+    box-shadow: 0 2px 10px #100e1799;
+}
+
+.brand {
+    color: var(--white);
+    font-size: clamp(22px, 2.35vw, 40px);
+    text-decoration: none;
+    white-space: nowrap;
+    text-shadow: 0 2px #704579;
+}
+
+.brand::before, .brand::after, #dialogue::before {
+    content: "✦";
+    color: var(--rim);
+    font-size: .65em;
+    text-shadow: 0 0 6px var(--accent);
+}
+
+.hud svg {
+    height: 1.35em;
+    filter: drop-shadow(0 0 3px #bc76ff70);
+}
+
+.brand svg {
+    height: min(1.1em, 40px);
+}
+
+.hud button {
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 4px;
+    border: none;
+    background: transparent;
+}
+
+.hud button:hover, .hud button[aria-expanded="true"], .brand:hover {
+    color: var(--rim);
+    filter: drop-shadow(0 0 5px #bd74ed);
+}
+
+#help {
+    border-radius: 50%;
+    border: 2px solid var(--rim);
+    font-size: 1.35em;
+}
+
+#quick {
+    padding-inline: .65em;
+    gap: .55em;
+    margin-right: 1vw;
+    position: relative;
+}
+
+#quick svg {
+    height: .95em;
+}
+
+#quick::after {
+    content: "";
+    position: absolute;
+    right: -1.15vw;
+    height: 70%;
+    border-right: 2px solid var(--accent);
+}
+
+#audio[aria-pressed="false"] .waves, #audio[aria-pressed="true"] .muted {
+    display: none;
+}
+
+.settings {
+    position: relative;
+}
+
+.volume {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    padding: 14px;
+    background: var(--surface);
+    border: 2px solid var(--rim);
+    box-shadow: 0 6px 14px #100e1780;
+}
+
+.volume input {
+    width: min(130px, 38vw);
+    accent-color: var(--lav);
+}
+
+/* 03 — O viewBox mantém o escritório inteiro e na proporção original. */
+#game {
+    width: min(100%, (100dvh - var(--hud-height)) * 5 / 3);
+    margin: auto;
+    position: relative;
+}
+
+.room {
+    position: relative;
+}
+
+#scene {
+    width: 100%;
+    display: block;
+    touch-action: none;
+}
+
+#scene:focus {
+    outline: none;
+}
+
+.hint, .game-footer {
+    position: absolute;
+    bottom: 1%;
+    padding: 4px 10px;
+    background: #100e17ed;
+    border: 1px solid var(--accent);
+    font: 16px/1.3 var(--pixel);
+    color: var(--lav);
+    pointer-events: none;
+}
+
+.hint {
+    left: 1%;
+}
+
+.game-footer {
+    right: 1%;
+    display: flex;
+    gap: 16px;
+}
+
+body:has(.tutorial[open], .intro:not([hidden])) :is(.game-footer, .hint, .dpad) {
+    visibility: hidden;
+}
+
+.dpad {
+    display: none;
+    text-align: center;
+}
+
+.dpad button {
+    min-width: 46px;
+    min-height: 42px;
+    touch-action: none;
+    margin: 2px;
+}
+
+/* O filtro de contorno continua no grupo externo e segue o canal alfa. */
+.sprite {
+    image-rendering: pixelated;
+}
+
+[data-key].played .sprite, .key-tile.guided .sprite {
+    filter: brightness(1.35);
+}
+
+.object {
+    cursor: pointer;
+    outline: none;
+}
+
+/* A área transparente fica fora do contorno e só atua quando há imagem. */
+.interaction-area {
+    pointer-events: none;
+}
+
+.object:has(.sprite) .interaction-area {
+    pointer-events: all;
+}
+
+.object .asset {
+    filter: url(#outline);
+}
+
+.object:hover .asset, .object:focus .asset, .object.near .asset {
+    filter: url(#bright);
+}
+
+.object-label {
+    opacity: 0;
+    pointer-events: none;
+    font: 14px var(--pixel);
+    fill: var(--white);
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+.object:focus .object-label, .object:hover .object-label, .object.near .object-label {
+    opacity: 1;
+}
+
+.black-key.played {
+    fill: #9674d4;
+    stroke: var(--white);
+    filter: url(#bright);
+}
+
+.key-tile.played {
+    fill: #cda7ff;
+    filter: url(#bright);
+}
+
+.crystal-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 2.8s linear infinite;
+}
+
+.crystal-float {
+    animation: float 2s ease-in-out infinite;
+}
+
+.butterfly {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.butterfly.fly {
+    animation: butterfly 3s ease-in-out;
+}
+
+/* 04 — V0.3: abertura cinematográfica.
+   O cenário real fica por trás da abertura: não usamos uma imagem
+   estática como substituição do escritório interativo. */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    overflow: auto;
+    background: transparent;
+    padding: 64px 20px 30px;
+}
+
+/* Camada de iluminação que deixa o escritório aparecer aos poucos. */
+.intro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background: radial-gradient(ellipse at 50% 48%, #211b3060, #100e17d9 78%);
+    opacity: 1;
+    pointer-events: none;
+}
+
+.intro .stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .26;
+    pointer-events: none;
+    background-image: radial-gradient(circle, #d8c5fa 1px, transparent 2px), radial-gradient(circle, #9674d4 1px, transparent 2px);
+    background-size: 113px 97px, 157px 131px;
+    background-position: 12px 20px, 43px 74px;
+}
+
+.intro-content {
+    position: relative;
+    text-align: center;
+    width: min(700px, 100%);
+    padding: clamp(20px, 4vw, 44px);
+    background: linear-gradient(155deg, #211b30f5, #100e17f2);
+    border: 3px double var(--lav);
+    border-radius: 5px;
+    box-shadow: 0 0 35px #9674d455, inset 0 0 22px #9674d418;
+    animation: none;
+}
+
+.intro h1 {
+    font: 700 clamp(26px, 4.4vw, 43px)/1.2 var(--pixel);
+    margin: 12px 0;
+    text-shadow: 0 0 24px #9674d488;
+}
+
+.intro h2 {
+    margin: 12px 0;
+    font: 500 clamp(18px, 3vw, 28px)/1.4 var(--pixel);
+    color: var(--lav);
+}
+
+.intro .actions {
+    justify-content: center;
+    margin-top: 26px;
+}
+
+.intro-gem {
+    display: inline-grid;
+    place-items: center;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px #65d64e88);
+}
+
+.intro-gem svg {
+    display: block;
+    animation: spin 3s linear infinite;
+    transform-origin: center;
+}
+
+.skip-intro {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    right: 18px;
+    background: var(--bg);
+    color: var(--lav);
+    font: 13px/1.5 monospace;
+}
+
+/* A classe is-playing existe apenas durante a sequência inicial. */
+.intro.is-playing::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--bg);
+    pointer-events: none;
+    animation: intro-darkness 1.8s ease both;
+}
+
+.intro.is-playing .stars {
+    animation: intro-stars 1.9s ease both;
+}
+
+.intro.is-playing .intro-content {
+    animation: intro-title-reveal .8s 2.45s ease both;
+}
+
+/* Revelação da sala, teclas e personagem em momentos diferentes. */
+.intro-playing #scene {
+    animation: intro-room 1.7s .3s ease both;
+}
+
+.intro-playing #scene .key-tile {
+    animation: intro-key .55s var(--intro-delay, 1s) ease both;
+}
+
+.intro-playing #player {
+    animation: intro-player .6s 2.05s ease both;
+}
+
+@keyframes intro-darkness {
+    0%, 12% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes intro-stars {
+    0% { opacity: 0; }
+    35% { opacity: .85; }
+    100% { opacity: .26; }
+}
+
+@keyframes intro-room {
+    from { opacity: 0; filter: brightness(.3); }
+    to { opacity: 1; filter: brightness(1); }
+}
+
+@keyframes intro-key {
+    0%, 100% { fill: var(--white); }
+    45% { fill: #cda7ff; filter: url(#bright); }
+}
+
+@keyframes intro-player {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes intro-title-reveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+    .intro { padding: 58px 12px 20px; }
+    .intro-content { padding: 20px 14px; }
+    .intro .actions { flex-direction: column; }
+    .intro .actions button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro.is-playing::after,
+    .intro.is-playing .stars,
+    .intro.is-playing .intro-content,
+    .intro-playing #scene,
+    .intro-playing #scene .key-tile,
+    .intro-playing #player {
+        animation: none !important;
+    }
+}
+
+/* 05 — Tutorial RPG e janelas dos objetos */
+
+dialog {
+    background: var(--surface);
+    color: var(--white);
+    border: 2px solid var(--lav);
+    border-radius: 5px;
+    box-shadow: 0 0 24px #9674d455;
+    padding: 20px;
+    max-width: min(800px, 94vw);
+    max-height: 85vh;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: #100e1790;
+}
+
+/* A sombra em degraus deixa os cantos abertos para o cenário. */
+#quick, .speaker, #next, .dialog-body {
+    --edge: var(--rim);
+    border-radius: 0;
+    box-shadow:
+        0 -3px var(--edge), 0 3px var(--edge),
+        -3px 0 var(--edge), 3px 0 var(--edge),
+        0 0 0 2px var(--edge), 0 0 0 5px #21152f,
+        0 0 14px #ac63ea66;
+}
+
+#quick:focus-visible, #next:focus-visible {
+    outline-offset: 7px;
+}
+
+.tutorial[open] {
+    --face: clamp(140px, min(13vw, 24dvh), 260px);
+    position: fixed;
+    inset: auto 0 4.5dvh;
+    width: min(90vw, 153dvh);
+    max-width: none;
+    max-height: none;
+    margin: 0 auto;
+    padding: 0 0 0 calc(var(--face) * .76);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    font: 400 clamp(19px, 1.65vw, 33px)/1.26 var(--pixel);
+}
+
+.tutorial::backdrop {
+    background: transparent;
+}
+
+.portrait {
+    position: absolute;
+    z-index: 1;
+    left: -1%;
+    bottom: -2.3dvh;
+    width: var(--face);
+    filter: drop-shadow(0 3px 0 #402354) drop-shadow(0 0 6px #c279f2);
+}
+
+.dialog-body {
+    position: relative;
+    background: linear-gradient(110deg, #291937, #21162e 56%, #291937);
+    padding: 1.05em .85em .5em calc(var(--face) * .24 + .65em);
+}
+
+.dialog-body::before, .dialog-body::after {
+    content: "✧";
+    position: absolute;
+    right: -.48em;
+    top: -.6em;
+    color: var(--rim);
+    text-shadow: 0 0 4px var(--accent);
+}
+
+.dialog-body::after {
+    top: auto;
+    bottom: -.6em;
+}
+
+.speaker {
+    position: absolute;
+    top: 0;
+    transform: translateY(-65%);
+    background: var(--surface);
+    padding: .18em 1.2em;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: .05em;
+}
+
+.speaker span {
+    color: #ee97ff;
+}
+
+/* A fala completa invisível reserva as linhas antes da digitação. */
+#dialogue {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 0 12% 0 1.6em;
+    position: relative;
+    min-height: 2.52em;
+}
+
+#dialogue::before {
+    position: absolute;
+    left: -1.8em;
+    top: .3em;
+}
+
+#dialogue::after, #typed-line {
+    grid-area: 1 / 1;
+}
+
+#dialogue::after {
+    content: attr(data-line);
+    visibility: hidden;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.dialog-body .actions {
+    margin-top: .2em;
+    color: var(--lav);
+    font-size: max(16px, .68em);
+}
+
+.dialog-body button {
+    background: transparent;
+    color: inherit;
+    border: none;
+    padding: .25em .5em;
+    min-height: 36px;
+}
+
+.dialog-body button:enabled:hover {
+    color: white;
+    background: #563975;
+}
+
+#next {
+    margin-left: auto;
+    position: relative;
+    font-size: 1.32em;
+    background: #764393;
+    color: var(--white);
+    padding: .14em 1em;
+}
+
+#next::before {
+    content: "";
+    position: absolute;
+    right: calc(100% + 1.8em);
+    bottom: 0;
+    border: .45em solid transparent;
+    border-top-color: var(--rim);
+    animation: float 1.6s ease-in-out infinite;
+}
+
+.hud .guided {
+    outline: 3px solid var(--white);
+    outline-offset: 4px;
+    filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.object.guided .asset, .key-tile.guided, #player.guided {
+    filter: url(#bright);
+}
+
+.key-tile.guided {
+    fill: var(--lav);
+}
+
+.object.guided .object-label {
+    opacity: 1;
+}
+
+.panel {
+    width: 760px;
+}
+
+.panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #6b508c;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 10px;
+}
+
+.panel-top h2 {
+    font: 700 26px var(--pixel);
+    margin: 0;
+}
+
+.panel h3 {
+    color: var(--lav);
+}
+
+.panel p {
+    color: var(--muted);
+}
+
+.scrap {
+    background: #eee2fa;
+    color: #352644;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 2px #a389c6;
+}
+
+.scrap h3 {
+    color: #503672;
+}
+
+.scrap p {
+    color: #352644;
+}
+
+.piano {
+    display: flex;
+    padding: 5px;
+}
+
+.piano button {
+    background: var(--white);
+    color: var(--surface);
+    flex: 0 0 12.5%;
+    min-width: 0;
+    height: 152px;
+    padding: 0 0 10px;
+    display: grid;
+    align-items: end;
+    font-size: clamp(12px, 3vw, 17px);
+}
+
+/* Margens negativas centralizam cada sustenido na divisão entre duas brancas. */
+.piano .sharp {
+    flex-basis: 10%;
+    margin-inline: -5%;
+    z-index: 1;
+    height: 90px;
+    background: var(--surface);
+    color: var(--white);
+    font-size: clamp(10px, 2.6vw, 16px);
+}
+
+.piano button:focus-visible {
+    z-index: 2;
+    outline: 3px solid var(--accent);
+    outline-offset: -4px;
+}
+
+.piano button:active {
+    background: var(--accent);
+}
+
+/* 06 — Acesso rápido (V0.2): navegação e leitura em painel */
+
+#professional {
+    max-width: 1400px;
+    padding: 16px;
+    width: 100%;
+    margin: 12px auto 36px;
+}
+
+.professional-shell {
+    display: grid;
+    grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.quick-sidebar, .quick-view {
+    background: var(--surface);
+    border: 1px solid #70549d;
+    border-radius: 9px;
+    box-shadow: 0 0 24px #9674d412;
+}
+
+.quick-sidebar {
+    padding: 22px;
+}
+
+.quick-sidebar h1 {
+    font-size: 25px;
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+.quick-intro {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.quick-nav {
+    display: grid;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+.quick-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    border-color: transparent;
+    background: transparent;
+}
+
+.quick-tab:hover {
+    border-color: var(--accent);
+    background: #302641;
+}
+
+.quick-tab.is-active {
+    background: #42335d;
+    border-color: var(--lav);
+    box-shadow: inset 3px 0 var(--lav);
+}
+
+.quick-tab-icon {
+    width: 25px;
+    text-align: center;
+    color: var(--lav);
+    flex-shrink: 0;
+}
+
+.quick-tab-text {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.quick-view {
+    padding: clamp(18px, 3vw, 36px);
+    min-height: 65vh;
+}
+
+.quick-view-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #9674d455;
+    margin-bottom: 24px;
+}
+
+.quick-view-header h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 6px 0;
+    line-height: 1.25;
+}
+
+.quick-subtitle {
+    color: var(--muted);
+    margin: 0;
+    max-width: 65ch;
+}
+
+.quick-body {
+    max-width: 75ch;
+}
+
+.quick-body > p {
+    margin: 0 0 1em;
+}
+
+.quick-block {
+    padding: 17px 0;
+    border-bottom: 1px solid #9674d433;
+}
+
+.quick-block:first-child {
+    padding-top: 0;
+}
+
+.quick-block:last-child {
+    border-bottom: 0;
+}
+
+.quick-block h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    color: var(--lav);
+}
+
+.quick-block p {
+    margin: 0 0 10px;
+}
+
+.quick-block p:last-child {
+    margin-bottom: 0;
+}
+
+.tech {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 07 — Animações */
+
+@keyframes spin {
+    0%, 100% {
+        transform: scaleX(1);
+    }
+    25%, 75% {
+        transform: scaleX(.48);
+    }
+    50% {
+        transform: scaleX(-1);
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes arrival {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes butterfly {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    35% {
+        transform: translate(-45px, -30px);
+    }
+    70% {
+        transform: translate(-12px, -55px);
+    }
+}
+
+/* 08 — Responsividade e movimento reduzido */
+
+@media (max-width: 900px), (max-height: 550px) {
+    .tutorial[open] {
+        width: 93vw;
+        font-size: 18px;
+        --face: 120px;
+    }
+    #dialogue {
+        margin-right: 0;
+    }
+    .game-footer span:first-child {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    #quick span, #quick::after, .brand::before, .brand::after {
+        display: none;
+    }
+    .hud nav, .hud, .brand {
+        gap: 5px;
+    }
+    #quick {
+        padding: 0;
+    }
+    .brand {
+        font-size: clamp(16px, 4.6vw, 22px);
+    }
+    .tutorial[open] {
+        padding: 0;
+        bottom: 3dvh;
+        width: 92vw;
+        --face: 90px;
+    }
+    .portrait {
+        bottom: calc(100% - 6px);
+        left: 0;
+    }
+    .speaker {
+        left: 100px;
+    }
+    .dialog-body {
+        padding: 1.1em .65em .55em;
+    }
+    #dialogue {
+        margin: 0;
+    }
+    #dialogue::before, #next::before {
+        display: none;
+    }
+    .dialog-body .actions {
+        gap: 4px;
+    }
+    .dialog-body button, #next {
+        padding: .2em .35em;
+        min-height: 40px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand svg {
+        display: none;
+    }
+    .hud button {
+        min-width: 35px;
+        height: 36px;
+    }
+}
+
+@media (max-height: 470px) {
+    .tutorial[open] {
+        --face: 76px;
+        font-size: 16px;
+        bottom: 12px;
+        max-height: 88dvh;
+    }
+    .dialog-body {
+        padding-block: .9em .4em;
+    }
+    #dialogue {
+        max-height: 40dvh;
+        overflow: auto;
+        margin: 0;
+    }
+    #dialogue::before {
+        display: none;
+    }
+}
+
+/* Em retrato, dividir a folga vertical entre a sala e os controles. */
+@media (max-aspect-ratio: 4/5) {
+    #game {
+        padding-top: max(0px, (100dvh - 60vw - 350px) / 2);
+    }
+    .tutorial[open] {
+        bottom: max(3dvh, (100dvh - 60vw - 350px) / 3);
+    }
+}
+
+@media (max-width: 360px) {
+    .hud nav {
+        gap: 2px;
+    }
+    .brand {
+        white-space: normal;
+    }
+    .dialog-body .actions {
+        font-size: 14px;
+    }
+    .dialog-body button, #next {
+        padding-inline: 4px;
+    }
+}
+
+/* Em paisagem, os direcionais aproveitam a lateral livre da sala. */
+@media (pointer: coarse) and (min-aspect-ratio: 2/1) and (min-width: 660px) {
+    .dpad {
+        position: fixed;
+        right: 4px;
+        bottom: 6px;
+    }
+    .dpad button {
+        min-width: 42px;
+        padding: 4px;
+        margin: 0;
+    }
+}
+
+@media (max-width: 850px) {
+    .professional-shell {
+        grid-template-columns: 1fr;
+    }
+    .quick-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .quick-view {
+        min-height: 0;
+    }
+}
+
+@media (pointer: coarse), (max-width: 700px) {
+    .dpad {
+        display: block;
+    }
+    .game-footer {
+        position: static;
+        justify-content: center;
+        font-size: 14px;
+        border: none;
+    }
+    .hint {
+        font-size: 14px;
+        padding: 2px;
+    }
+    #professional {
+        padding: 8px;
+    }
+    .quick-tab {
+        padding: 8px;
+    }
+    .quick-tab-text {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

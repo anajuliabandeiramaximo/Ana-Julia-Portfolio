@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 56" shape-rendering="crispEdges">
+    <!-- Estudo de busto em grade de pixels, baseado no conceito. -->
+    <path fill="#180f20" stroke="#edc9ff" stroke-width="1.5"
+        d="M3 54V51H2V36H4V26H6V15H8V11H11V8H15V5H20V3H35V4H40V6H43V9H46V13H48V25H46V33H44V36H40V39H44V42H47V46H50V54Z"/>
+    <path fill="#392133" d="M5 49V36H7V25H9V15H12V11H15V9H20V6H34V7H40V9H43V13H46V22H38V34H22V39H13V44H9V49Z"/>
+    <path fill="#674052" d="M10 20v-5h3v-3h4V9h6V7h6v2h-5v2h-5v3h-4v3h-2v3zM7 38v-9h2v-5h2v9H9v5zM32 7h5v2h4v3h-4v-2h-5z"/>
+    <path fill="#aa6a82" d="M13 15h3v1h-3zM17 12h4v1h-4zM9 29h1v3H9z"/>
+    <path fill="#1b1121" d="M12 35v-7h2v4h2v-9h3v-4h5v-3h4v-4h3V9h2v7h-3v6h-7v15h-8v-2z"/>
+    <path fill="#84452f" d="M20 40h4v-8h12v7h5v9H19z"/>
+    <path fill="#b97959" d="M15 42h4v-2h6v-4h5v2h5v2h5v4h-3v5H26v-4H15z"/>
+    <path fill="#9c5942" d="M16 25h2v-2h5v-3h5v-3h4v-4h7v2h3v4h2v6h1v7h-3v2h-4v2H27v-1h-4v-2h-3v-2h-4z"/>
+    <path fill="#bd7e60" d="M21 24h4v-3h4v-3h3v-3h7v2h3v3h2v7h1v4h-3v2h-4v2H27V34H24V32H22V28H21Z"/>
+    <path fill="#411d28" d="M25 21v-1h1v-1h5v1h1v1h-2v-1h-3v1zM38 20v-1h4v1h1v1h-2v-1z"/>
+    <path fill="#fff3da" d="M26 24h6v4h-6zM40 24h4v4h-4z"/>
+    <path fill="#1a0e1a" d="M24 22h2v1h7v2h-1v3h-4v-4h-3v-1h-1zM39 23h4v-1h2v2h-1v4h-3v-4h-2z"/>
+    <path fill="#b46055" d="M24 29h4v1h-4zM42 29h2v1h-2zM35 28h2v1h-2z"/>
+    <path fill="#782d38" d="M32 30h1v1h5v-1h1v1h-1v1h-5v-1h-1z"/>
+    <path fill="#10102a" d="M5 54V48H7V44H10V42H14V41H21v1h5v2h4v1h4v2h2v-2h3v-3h4v2h3v4h2v6z"/>
+    <path fill="#303061" d="M7 50V48H9V45H12V44H16V43H21v1h4v2h5v1h3v2h2v4H23v-4h-2v2H11zM37 52v-5h3v-3h3v2h2v3h1v3z"/>
+    <path fill="#505083" d="M13 48v-2h2v-2h5v1h-3v1h-2v2zM25 46h3v1h-3z"/>
+    <path fill="#ad6e52" d="M8 51h13v3H8zM45 52h2v2h-2z"/>
+    <path fill="#bc612e" d="M24 38h2v1h2v1h8v-1h1v2h-3v2h-2v-2h-4v-1h-2v-1h-2z"/>
+    <path fill="#ffca56" d="M19 30h2v2h1v2h-1v1h-2v-1h-1v-2h1zM32 40h2v1h1v2h-1v1h-2v-1h-1v-2h1z"/>
+    <path fill="#fffadc" d="M19 32h2v2h-2zM32 41h2v2h-2z"/>
+</svg>
