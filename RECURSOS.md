@@ -1,4 +1,4 @@
-# Arte a produzir depois do Marco B
+# Arte a produzir depois do Marco C
 
 Esta lista é uma proposta de produção. Nenhum dos PNGs abaixo existe ainda.
 A referência é o espaço lógico de 1000 × 600 do SVG. As dimensões em pixels
@@ -7,11 +7,11 @@ Salvo indicação, usar PNG transparente, vista 2.5D levemente elevada,
 âncora no centro da base e um quadro por arquivo. Cada nome separado por
 vírgula corresponde a um arquivo independente.
 
-## Chaves do catálogo no Marco B
+## Chaves do catálogo
 
 | Grupo | Chaves de `js/sprites.js` |
 | --- | --- |
-| Ambiente | `background`, `walls`, `window`, `floor` |
+| Ambiente | `background`, `walls`, `window`, `floor`, `lights`, `ivy` |
 | Decoração | `plant` (três vasos), `rug`, `butterfly` |
 | Estantes, computador e mural | `formation`, `awards`, `projects`, `memories` |
 | Terminal, espelho e porta-retrato | `skills`, `mirror`, `about` |
@@ -34,15 +34,19 @@ mesinha e a moldura provisórias. Para separar novos móveis e enfeites,
 crie grupos independentes na etapa de composição correspondente.
 Os nomes de arquivos abaixo são sugestões, não entradas ativas.
 
+## Recursos implementados no Marco C
+
+Piso, parede, rodapé, cortinas, céu, cidade, lua, estrelas, luminárias,
+folhagens, tapete, reflexos e sombras são gerados em SVG por
+`js/environment.js`. Não exigem PNGs adicionais. A chave `lights` reúne
+pendentes e cordão luminoso. A chave `ivy` agrupa os ramos suspensos.
+As sombras e os reflexos são separados das imagens para manter o
+posicionamento relativo à cena. A lista abaixo descreve arte futura.
+
 ## Produção futura
 
 | Marco e uso | Arquivo proposto | Tamanho | Exceções e animação |
 | --- | --- | --- | --- |
-| C · fundo noturno | ceu.png | 320 × 180 | Frontal, opaco, canto superior esquerdo |
-| C · arquitetura | paredes.png, piso.png | 1000 × 600 | Canto superior esquerdo, piso em perspectiva |
-| C · janela esquerda | janela.png | 320 × 200 | Frontal, centro vazado |
-| C · iluminação da janela | lua.png, estrela.png | 64 × 64, 8 × 8 | Frontais, centro, estrela com 4 quadros |
-| C · luzes no chão | luz.png, sombra.png | 160 × 64 | Centro |
 | D · projetos à esquerda | mesa-pc.png, cadeira.png | 246 × 176, 96 × 120 | Dois monitores na mesa |
 | D · formação e conquistas | livros.png, trofeus.png | 140 × 204, 144 × 150 | Troféus com certificados |
 | D · experiências na parede | mural.png | 208 × 140 | Frontal, centro |

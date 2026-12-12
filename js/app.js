@@ -1,5 +1,6 @@
 // 01 — Importações e estado geral da aplicação.
-import { objects, keys, renderScene } from './scene.js';
+import { walkBounds } from './environment.js';
+import { objects, keys, renderScene, positionPlayer } from './scene.js';
 import { unlockAudio, toggleAudio, setVolume, playNote } from './audio.js';
 import { content, quickOrder, tutorial as lines } from './content.js';
 import { playIntro, stopIntro } from './intro.js';
@@ -304,7 +305,8 @@ $('interact').onclick = () => { if (near) openObject(near.id); };
 
 // 08 — Movimento e colisões.
 function canWalk(X, Y) {
-    if (X < 22 || X > 978 || Y < 245 || Y > 575) return false;
+    const { left, right, top, bottom } = walkBounds;
+    if (X < left || X > right || Y < top || Y > bottom) return false;
     return !objects.some(o => o.solid &&
         Y > o.y+Math.max(0, o.h-50) && Y < o.y+o.h+12 &&
         X > o.x-12 && X < o.x+o.w+12);
@@ -318,7 +320,7 @@ function movePlayer(dt, t) {
     dy = dy/length*150*dt;
     if (canWalk(x+dx, y)) x += dx;
     if (canWalk(x, y+dy)) y += dy;
-    $('player').setAttribute('transform', `translate(${x} ${y})`);
+    positionPlayer(x, y);
     const swing = (dx || dy) && !matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.sin(t/80)*2 : 0;
     $('leg1').setAttribute('transform', `translate(0 ${swing})`);
     $('leg2').setAttribute('transform', `translate(0 ${-swing})`);
@@ -379,6 +381,6 @@ function frame(time) {
 renderScene(openObject);
 renderQuickNav();
 renderQuickSection(activeQuickSection);
-$('player').setAttribute('transform', `translate(${x} ${y})`);
+positionPlayer(x, y);
 showIntro();
 requestAnimationFrame(frame);

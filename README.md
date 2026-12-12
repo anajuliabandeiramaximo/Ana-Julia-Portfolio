@@ -1,8 +1,54 @@
-# Portfólio da Naju — V0.4 · Marco B
+# Portfólio da Naju — V0.4 · Marco C
 
 O HUD, o enquadramento e o tutorial foram atualizados sobre a V0.3.
 O cenário continua em SVG interativo. A abertura e o acesso rápido continuam
 usando os módulos e conteúdos existentes.
+
+## Marco C — Ambiente 2.5D
+
+O título da barra e da aba agora é “Portifólio - Ana Julia Bandeira Maximo”.
+Em telas estreitas, o nome pode ocupar duas linhas ao lado dos controles.
+
+- [js/environment.js](js/environment.js) cria a arte original em grupos SVG.
+  O módulo monta piso, paredes, janela, iluminação, sombras, tapete e plantas.
+  Não há imagem de fundo do conceito nem dependências externas.
+- O piso usa tábuas progressivamente maiores, com juntas em perspectiva.
+  Uma semente fixa repete a mesma sequência de variações a cada visita.
+- A janela combina três planos de prédios, lua, estrelas e cortinas.
+  Os reflexos são gradientes locais. Cinco estrelas animam a opacidade
+  e respeitam a preferência de movimento reduzido do sistema.
+- O limite superior dos pés fica 30 unidades abaixo do encontro do piso
+  com a parede. As coordenadas de colisão dos móveis foram preservadas.
+  Em `js/scene.js`, a base de cada objeto da frente determina quando
+  a personagem deve ser desenhada antes ou depois dele. Só a personagem
+  muda de posição no DOM, preservando a ordem de foco dos objetos.
+- As camadas de luz e decoração ignoram o ponteiro. O catálogo do Marco B
+  continua disponível para trocar grupos completos. Os móveis, a personagem
+  e a geometria do caminho musical ainda são provisórios.
+
+### Validação do Marco C
+
+No Chrome sem janela, foram testadas as resoluções 320 × 568, 390 × 844,
+701 × 550, 844 × 390, 901 × 650 e 1366 × 768. As verificações incluíram
+o título, a abertura com salto, as nove falas, o acesso rápido, limites,
+movimento, colisão da mesa, ordem visual, proximidade e alvo dos 11 objetos.
+Não houve erros de console na rodada final. Em 390 × 844 e 1366 × 768
+também foram testados término automático da abertura, cliques nos 11 objetos
+e volume zero. O áudio foi simulado para verificar 30 teclas e 13 notas do órgão.
+
+Não foram observadas alterações no DOM do ambiente em 120 atualizações
+simuladas de movimento. Isso não mede FPS nem consumo de GPU. Som audível,
+toque em dispositivos físicos e desempenho em aparelhos modestos ainda
+precisam de verificação manual.
+
+### Como conferir o ambiente
+
+1. Abra o site com Live Server. Espere a abertura e escolha Explorar.
+2. Observe a janela, os pontos de luz e a legibilidade do título.
+3. Pule o tutorial e passe acima e abaixo do caderno, contornando as laterais.
+4. Cruze o caminho musical em duas alturas e teste um objeto por clique e por E.
+5. Reduza a largura da janela e ative movimento reduzido no sistema para
+   verificar o título e as estrelas paradas.
 
 ## Marco B — Troca de arte sem alterar a lógica do jogo
 
@@ -131,4 +177,4 @@ Não é necessário instalar dependências. Não abra o HTML diretamente por fil
 - F12 → Console: verificar erros.
 
 ## Limitações / próximos passos
-Ainda é um protótipo vetorial: os sprites, cenário final 2.5D, rotação 3D real, profundidade dinâmica, timbre de órgão, álbum paginado e mural de fotos reais estão pendentes. A imagem conceitual não foi usada como fundo estático. Não foram incluídos currículo privado, fotos pessoais ou fotos de terceiros. Verifique links e informações antes de publicar.
+Ainda é um protótipo vetorial: os sprites definitivos, a rotação 3D real, timbre de órgão, álbum paginado e mural de fotos reais estão pendentes. A imagem conceitual não foi usada como fundo estático. Não foram incluídos currículo privado, fotos pessoais ou fotos de terceiros. Verifique links e informações antes de publicar.

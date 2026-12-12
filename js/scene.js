@@ -1,5 +1,6 @@
 // 01 — Funções auxiliares para desenhar objetos no SVG.
 // O cenário usa coordenadas de 0 a 1000 (X) e de 0 a 600 (Y).
+import { environment, foreground, rug, walkBounds } from './environment.js';
 import { applySprites } from './sprites.js';
 
 const svg = document.querySelector('#scene');
@@ -32,7 +33,7 @@ function desk(x, y, w) {
 function monitor(x, y, w) {
     return `${rect(x, y, w, 47, '#100e17', 'stroke="#bca5e5" stroke-width="3"')}
         ${rect(x+5, y+5, w-10, 35, '#27213d')}
-        ${[0, 1, 2, 3].map(i => rect(x+11+(i%2)*7, y+11+i*6, w-25-i*5, i%2 ? '#cba8e8' : '#73bbac')).join('')}
+        ${[0, 1, 2, 3].map(i => rect(x+11+(i%2)*7, y+11+i*6, w-25-i*5, 2, i%2 ? '#cba8e8' : '#73bbac')).join('')}
         ${rect(x+w/2-4, y+47, 8, 10, '#685581')}
         ${rect(x+w/2-15, y+56, 30, 4, '#9681b0')}`;
 }
@@ -128,29 +129,19 @@ const blackKeys = whiteKeys.flatMap((key, index) => {
 // A busca pelos pés testa primeiro as pretas, que cobrem parte das brancas.
 export const keys = [...blackKeys, ...whiteKeys];
 
-// 04 — Fundo do escritório: piso, parede e janela.
-const background = `
-    <g data-sprite="background">
-        ${rect(0, 0, 1000, 600, '#17111f')}
-    </g>
-    <g data-sprite="walls">
-        ${path('M38 35H962V239L1000 298V600H0V298L38 239Z', '#362642')}
-        ${rect(38, 35, 924, 204, '#392948')}
-        ${Array.from({length:16}, (_, i) => line(40+i*60, 35, 40+i*60, 240, '#473453')).join('')}
-        ${rect(44, 44, 912, 7, '#684e7b')}${rect(44, 231, 912, 8, '#261b32')}
-    </g>`;
+// 04 — Apenas a personagem troca de plano. A ordem de foco dos objetos é estável.
+const frontObjects = objects.filter(object => object.y > walkBounds.top)
+    .sort((a, b) => (a.y + a.h) - (b.y + b.h));
 
-const floor = `
-    ${path('M38 239H962L1000 298V600H0V298Z', '#60435b')}
-    ${Array.from({length:13}, (_, i) => line(0, 250+i*29, 1000, 250+i*29, '#795569')).join('')}
-    ${Array.from({length:20}, (_, i) => line(i*52-30, 240, i*70-165, 600, '#78566b')).join('')}
-    `;
-const windowArt = `
-    ${rect(85, 48, 239, 70, '#130e29', 'stroke="#9a7fbd" stroke-width="5"')}
-    ${Array.from({length:26}, (_, i) => rect(92+(i*37)%223, 53+(i*19)%59, i%5===0 ? 3 : 1.5, i%5===0 ? 3 : 1.5, '#d8c5fa')).join('')}
-    <circle cx="269" cy="75" r="20" fill="#f1ddff"/>
-    ${line(165, 50, 165, 117, '#9a7fbd')}${line(245, 50, 245, 117, '#9a7fbd')}
-    ${rect(80, 117, 249, 5, '#a58abb')}`;
+export function positionPlayer(x, y) {
+    const player = document.getElementById('player');
+    player.setAttribute('transform', `translate(${x} ${y})`);
+    const next = frontObjects.find(object => y < object.y + object.h);
+    const reference = next ? document.getElementById('obj-' + next.id) : null;
+    if (player.nextElementSibling !== reference) {
+        player.parentNode.insertBefore(player, reference);
+    }
+}
 
 // 05 — Filtros SVG: criam contornos seguindo a forma dos objetos.
 const definitions = `
@@ -172,7 +163,7 @@ const definitions = `
 
 // 06 — Personagem e cristal (desenhos provisórios, não os sprites finais).
 const charArt = `
-    <ellipse cx="0" cy="0" rx="17" ry="5" fill="#100e17" opacity=".55"/>
+    <ellipse cx="0" cy="0" rx="27" ry="8" fill="url(#shade)"/>
     <g id="avatar" data-sprite="character" shape-rendering="crispEdges">
         <!-- Cabelo preso, rosto e brincos -->
         <path fill="#211722" d="M-17 -29V-49H-14V-53H-9V-56H9V-53H14V-49H17V-29H13V-24H-18V-27H-21V-36H-17Z"/>
@@ -223,20 +214,19 @@ export function renderScene(onObject) {
 
     svg.innerHTML = `
         ${definitions}
-        <g id="environment">
-            ${background}
-            <g data-sprite="floor">${floor}</g>
-            <g data-sprite="window">${windowArt}</g>
-        </g>
+        ${environment(objects, keys)}
         <g id="decorations" pointer-events="none">
             <g data-sprite="plant">${plant(32, 221)}</g>
             <g data-sprite="plant">${plant(700, 219)}</g>
             <g data-sprite="rug">
-                <ellipse cx="685" cy="470" rx="104" ry="45" fill="#9774b4" opacity=".65"/>
+                ${rug(701, 465)}
             </g>
         </g>
         <g id="musical-path">${whiteLayer}${blackLayer}</g>
-        <g id="interactive-objects">${interactiveArt}</g>
+        <g id="interactive-objects">
+            ${interactiveArt}
+            <g id="player" pointer-events="none">${charArt}</g>
+        </g>
         <g data-sprite="plant" pointer-events="none">${plant(942, 220)}</g>
         <g transform="translate(950 192)">
             <g id="butterfly" class="butterfly" data-sprite="butterfly" pointer-events="none">
@@ -244,7 +234,7 @@ export function renderScene(onObject) {
                 <path d="M0 -4V6" stroke="#33233d"/>
             </g>
         </g>
-        <g id="player" pointer-events="none">${charArt}</g>`;
+        ${foreground()}`;
 
     applySprites(svg);
 
