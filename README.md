@@ -17,13 +17,13 @@ movimento reduzido mantém a luz da tecla e desativa os efeitos de movimento.
 
 O sofá aceita clique, toque, Enter ou Espaço em foco. Por proximidade, use
 E ou o botão móvel de interação. Ele não altera a contagem dos 11 painéis.
-A mensagem de pausa aparece sem diálogo. E, um novo clique ou uma direção
+E, um novo clique ou uma direção
 levantam a personagem em (271, 526), à frente do sofá.
 
 O controlador em `js/sprites.js` conserva `idle` e `walk` e acrescenta
 `sitting`. Enquanto a personagem está sentada, o assento fixa a posição,
-a caminhada para e a pose frontal mantém respiração e piscadas. A saia,
-os braços e os pés têm desenho próprio. A personagem e o cristal passam
+a caminhada para e a pose frontal mantém as piscadas. A saia cobre os
+joelhos e deixa apenas as pontas dos sapatos visíveis. A personagem e o cristal passam
 para a frente do estofado. O deslocamento normal retoma as colisões pelos pés.
 A cadeira e o banco têm apenas âncoras reservadas em `seats`.
 

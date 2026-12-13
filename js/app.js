@@ -162,7 +162,6 @@ function toggleSeat() {
     const action = sitting ? 'Levantar' : 'Sentar';
     $('obj-sofa').setAttribute('aria-label', action);
     $('obj-sofa').querySelector('.object-label').style.display = sitting ? 'none' : '';
-    $('pause-message').hidden = !sitting;
     checkMusicalKey();
     checkNearbyObjects(true);
 }

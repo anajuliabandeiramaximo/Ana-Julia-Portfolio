@@ -590,18 +590,20 @@ const charArt = `
                 <path fill="#211722" d="M-17 -29V-49H-14V-53H-9V-56H9V-53H14V-49H17V-29Z"/>
                 <path fill="#492d35" d="M-14 -44V-49H-10V-52H-3V-50H-8V-47H-11V-44ZM4 -52H10V-50H13V-47H9V-49H4Z"/>
                 <g id="lap" display="none">
-                    <!-- Joelhos dobrados, barra sobre as coxas e mãos no colo. -->
-                    ${oval(0, -11, 25, 6, 'url(#shade)')}
-                    ${[-9, 9].map(x => rect(x-4, -13, 8, 13, '#ad6e52') +
-                        rect(x-5, -3, 11, 5, '#161321') + rect(x-3, -3, 6, 1, '#303456')).join('')}
-                    ${path('M-16 -26H16V-20H19V-17H22V-9H14V-7H-14V-9H-22V-17H-19V-20H-16Z', '#191c36')}
-                    ${path('M-13 -26H13V-19H16V-16H19V-11H11V-9H-11V-11H-19V-16H-16V-19H-13Z', '#303456')}
-                    ${path('M-16 -16H-5V-14H-16ZM6 -16H17V-14H6ZM-1 -14H2V-9H-1Z', '#191c36')}
+                    <!-- A saia cobre os joelhos dobrados. Só as pontas dos sapatos
+                         aparecem sob a barra, acima da base do estofado. -->
+                    ${oval(0, -9, 19, 5, 'url(#shade)')}
                     ${[-1, 1].map(sign => group(`scale(${sign} 1)`, `
-                        ${path('M14 -27H19V-24H22V-17H14Z', '#191c36')}
-                        ${path('M15 -25H19V-22H20V-18H15Z', '#303456')}
-                        ${path('M15 -18H21V-13H13V-11H6V-15H15Z', '#bd7e60')}
-                        ${rect(12, -15, 2, 3, '#ffcf77')}`)).join('')}
+                        ${path('M1 -10H9V-5H11V-2H9V-1H2V-3H1Z', '#161321')}
+                        ${rect(3, -5, 5, 1, '#303456')}`)).join('')}
+                    ${path('M-15 -28H15V-17H17V-10H14V-7H10V-6H-10V-7H-14V-10H-17V-17H-15Z', '#191c36')}
+                    ${path('M-13 -26H13V-16H15V-11H12V-9H8V-8H-8V-9H-12V-11H-15V-16H-13Z', '#303456')}
+                    ${path('M-9 -14H-7V-11H-5V-9H-9ZM-1 -13H1V-8H-1ZM7 -14H9V-9H5V-11H7Z', '#191c36')}
+                    ${[-1, 1].map(sign => group(`scale(${sign} 1)`, `
+                        ${path('M13 -27H17V-24H19V-17H13Z', '#191c36')}
+                        ${path('M14 -25H16V-23H18V-19H14Z', '#303456')}
+                        ${path('M13 -19H18V-15H14V-13H5V-14H2V-17H10V-18H13Z', '#bd7e60')}
+                        ${rect(10, -18, 2, 5, '#ffcf77')}`)).join('')}
                 </g>
                 <g id="front">
                     <path fill="#bd7e60" d="M-12 -29H12V-27H9V-25H5V-23H2V-21H-2V-23H-5V-25H-9V-27H-12Z"/>

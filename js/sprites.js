@@ -164,7 +164,8 @@ export function createCharacter(avatar) {
         const animate = !reduced.matches;
         const step = Math.floor(distance/config.cycleDistance*config.walkFrames);
         const blink = animate && rest % config.blinkInterval >= config.blinkInterval-config.blinkDuration;
-        const breath = animate && rest % config.breathInterval > config.breathInterval*0.74 ? 1 : 0;
+        // O colo compartilha a origem do tronco. Sentada, a pose fica fixa no estofado.
+        const breath = animate && !sitting && rest % config.breathInterval > config.breathInterval*0.74 ? 1 : 0;
         const phase = animate && walking ? (step+0.5)*2*Math.PI/config.walkFrames : null;
         const frame = phase === null ? Number(blink) : config.idleFrames + step;
         const state = sitting ? 'sitting' : walking ? 'walk' : 'idle';

@@ -338,19 +338,6 @@ body:has(.tutorial[open], .intro:not([hidden])) :is(.game-footer, .hint, .dpad) 
     display: inline;
 }
 
-#pause-message {
-    position: absolute;
-    left: 2%;
-    bottom: 36%;
-    padding: 5px 10px;
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-    background: #1d142bee;
-    color: var(--lav);
-    font: clamp(11px, 1.6vw, 17px)/1.3 var(--pixel);
-    pointer-events: none;
-}
-
 #notes text {
     font: bold 17px serif;
     fill: #fff0fe;
