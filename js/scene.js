@@ -430,27 +430,70 @@ const definitions = `
         </filter>
     </defs>`;
 
-// 06 — Personagem e cristal (desenhos provisórios, não os sprites finais).
+// 06 — Pixel art provisória. Cada parte móvel usa a mesma origem entre os pés.
+function foot(side) {
+    return `<g data-foot="${side}">
+        ${rect(-4, -11, 8, 10, '#ad6e52')}
+        ${rect(-5, -3, 10, 5, '#161321')}
+        ${rect(-3, -3, 5, 1, '#303456')}
+    </g>`;
+}
+
+function arm(side) {
+    return `<g data-arm="${side}">
+        <path fill="#ad6e52" d="M-4 -19H3V-8H-3V-10H-4Z"/>
+        <path fill="#bd7e60" d="M-3 -16H1V-10H-3Z"/>
+        <path fill="#191c36" d="M-4 -16V-24H-2V-27H4V-16Z"/>
+        <path fill="#303456" d="M-3 -18V-23H-1V-25H2V-18Z"/>
+    </g>`;
+}
+
 const charArt = `
     <ellipse cx="0" cy="0" rx="27" ry="8" fill="url(#shade)"/>
-    <g id="avatar" data-sprite="character" shape-rendering="crispEdges">
-        <!-- Cabelo preso, rosto e brincos -->
-        <path fill="#211722" d="M-17 -29V-49H-14V-53H-9V-56H9V-53H14V-49H17V-29H13V-24H-18V-27H-21V-36H-17Z"/>
-        <path fill="#492d35" d="M-14 -44V-49H-10V-52H-3V-50H-8V-47H-11V-44ZM4 -52H10V-50H13V-47H9V-49H4Z"/>
-        <path fill="#975640" d="M-14 -40H14V-34H11V-30H7V-24H-7V-30H-11V-34H-14Z"/>
-        <path fill="#bd7e60" d="M-12 -43H-8V-46H-4V-49H4V-46H8V-43H12V-35H9V-32H5V-30H-5V-32H-9V-35H-12Z"/>
-        <path fill="#211722" d="M-9 -42H-4V-41H-9ZM4 -42H9V-41H4ZM-8 -39H-5V-36H-8ZM5 -39H8V-36H5Z"/>
-        <path fill="#692f38" d="M-4 -35H-2V-34H2V-35H4V-33H-4Z"/>
-        <path fill="#ffcf77" d="M-14 -34H-11V-31H-14ZM11 -34H14V-31H11Z"/>
-        <!-- Vestido e mangas com volume. A origem continua entre os pés. -->
-        <path fill="#ad6e52" d="M-22 -18H-15V-7H-21V-10H-22ZM15 -18H22V-10H21V-7H15Z"/>
-        <g id="leg1">${rect(-12, -8, 8, 8, '#ad6e52')}${rect(-13, -2, 9, 4, '#161321')}</g>
-        <g id="leg2">${rect(4, -8, 8, 8, '#ad6e52')}${rect(4, -2, 9, 4, '#161321')}</g>
-        <path fill="#191c36" d="M-23 -16V-23H-20V-27H-15V-29H15V-27H20V-23H23V-16H17V-13H19V-6H13V-5H-13V-6H-19V-13H-17V-16Z"/>
-        <path fill="#303456" d="M-21 -18V-22H-18V-25H-15V-18ZM-13 -26H13V-17H15V-12H17V-8H-16V-13H-14V-18H-13ZM16 -26H18V-23H21V-19H16Z"/>
-        <path fill="#bd7e60" d="M-12 -29H12V-27H9V-25H5V-23H2V-21H-2V-23H-5V-25H-9V-27H-12Z"/>
-        <path fill="none" stroke="#ffcf77" d="M-6 -29L0 -25L6 -29"/>
-        <path fill="#ffcf77" d="M-1 -26H1V-23H-1Z"/>
+    <g id="avatar" data-sprite="character" shape-rendering="crispEdges" aria-hidden="true">
+        <g id="pose">
+            ${foot(-1)}${foot(1)}
+            <g id="torso">
+                <g id="locks">
+                    <path fill="#211722" d="M-17 -44H16V-32H19V-20H16V-16H-18V-19H-21V-31H-17Z"/>
+                    <path fill="#492d35" d="M-17 -33H-15V-23H-17V-20H-19V-29H-17ZM14 -33H16V-27H17V-21H14Z"/>
+                </g>
+                ${arm(-1)}
+                <g id="dress">
+                    <path fill="#191c36" d="M-17 -16V-26H-15V-29H15V-26H17V-13H19V-6H13V-5H-13V-6H-19V-13H-17Z"/>
+                    <path fill="#303456" d="M-13 -26H13V-17H15V-12H17V-8H-16V-13H-14V-18H-13Z"/>
+                    <path fill="#191c36" d="M-9 -8v-4h2v-5h1v9ZM7 -8v-8h1v4h2v4Z"/>
+                </g>
+                ${arm(1)}
+                <path fill="#211722" d="M-17 -29V-49H-14V-53H-9V-56H9V-53H14V-49H17V-29Z"/>
+                <path fill="#492d35" d="M-14 -44V-49H-10V-52H-3V-50H-8V-47H-11V-44ZM4 -52H10V-50H13V-47H9V-49H4Z"/>
+                <g id="front">
+                    <path fill="#bd7e60" d="M-12 -29H12V-27H9V-25H5V-23H2V-21H-2V-23H-5V-25H-9V-27H-12Z"/>
+                    <path fill="none" stroke="#ffcf77" d="M-6 -29L0 -25L6 -29"/>
+                    <path fill="#ffcf77" d="M-1 -26H1V-23H-1Z"/>
+                    <path fill="#975640" d="M-14 -40H14V-34H11V-30H7V-27H-7V-30H-11V-34H-14Z"/>
+                    <path fill="#bd7e60" d="M-12 -43H-8V-46H-4V-49H4V-46H8V-43H12V-35H9V-32H5V-30H-5V-32H-9V-35H-12Z"/>
+                    <path fill="#211722" d="M-9 -42H-4V-41H-9ZM4 -42H9V-41H4ZM-8 -39H-5V-38H-8ZM5 -39H8V-38H5Z"/>
+                    <path class="eyes" fill="#211722" d="M-8 -38H-5V-36H-8ZM5 -38H8V-36H5Z"/>
+                    <path fill="#692f38" d="M-4 -35H-2V-34H2V-35H4V-33H-4Z"/>
+                    <path fill="#ffcf77" d="M-14 -34H-11V-31H-14ZM11 -34H14V-31H11Z"/>
+                </g>
+                <g id="profile" display="none">
+                    <path fill="#975640" d="M-3 -38H16V-32H13V-28H8V-25H4V-30H-3Z"/>
+                    <path fill="#bd7e60" d="M-3 -38H2V-42H7V-47H13V-44H16V-37H18V-34H15V-31H6V-34H-3Z"/>
+                    <path fill="#211722" d="M9 -42h6v1H9ZM11 -39h3v1h-3Z"/>
+                    <path class="eyes" fill="#211722" d="M11 -38h3v2h-3Z"/>
+                    <path fill="#692f38" d="M12 -34h4v1h-4Z"/>
+                    <path fill="#ffcf77" d="M-1 -35h3v4h-3ZM8 -27h2v3h2v2H9v-2H8Z"/>
+                    <path fill="#211722" d="M-16 -39H-5V-26H-8V-19H-17V-23H-19V-33H-16Z"/>
+                    <path fill="#492d35" d="M-12 -40h2v10h-2v6h-2v-9h2Z"/>
+                </g>
+                <g id="back" display="none">
+                    <path fill="#211722" d="M-16 -42H16V-34H18V-24H15V-19H10V-16H-7V-18H-13V-21H-17Z"/>
+                    <path fill="#492d35" d="M-13 -39h2v10h2v7h-3v-4h-1ZM10 -44h2v14h-2v6H8v-9h2ZM-5 -34h2v9h2v4h-3v-5h-1Z"/>
+                </g>
+            </g>
+        </g>
     </g>
     <g transform="translate(0 -74)">
         <g class="crystal-float"><g class="crystal-spin" data-sprite="crystal">

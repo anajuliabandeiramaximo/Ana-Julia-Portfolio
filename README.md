@@ -1,4 +1,50 @@
-# Portfólio da Naju — Marco D · beta local
+# Portfólio da Naju — Marco E · beta local
+
+A personagem usa pixel art provisória em SVG. O retrato do tutorial e o cristal
+continuam independentes. O cenário e os móveis dos marcos C e D foram mantidos.
+
+## Movimento e animação
+
+- `js/app.js` normaliza as diagonais e resolve cada eixo da colisão pelos pés.
+  Só a distância percorrida avança a caminhada. Pressionar contra uma parede
+  sem sair do lugar mantém a pose de repouso.
+- `js/sprites.js` guarda a configuração em `characterConfig` e cria um controlador
+  por personagem em `createCharacter`. Os atributos `data-state`, `data-direction`
+  e `data-frame` de `#avatar` permitem inspecionar a pose no navegador.
+- Em `walk`, seis quadros cobrem 48 unidades de percurso a 150 unidades/s.
+  A diagonal livre usa o perfil. Se X estiver bloqueado, vale a direção de Y.
+  Em `idle`, a última direção permanece. O SVG respira um pixel a cada 3,8 s
+  e pisca por 125 ms a cada 4,7 s. Com movimento reduzido só a direção muda.
+- `js/scene.js` mantém sombra, personagem e cristal no grupo `#player`.
+  Apenas a pose é espelhada. O cristal fica centrado 74 unidades acima
+  dos pés, além de sua flutuação original. A profundidade usa a posição dos pés.
+- A [grade PNG opcional](RECURSOS.md) ainda não é necessária para jogar.
+  Sentar e tocar o órgão com uma pose própria ficam pendentes. O painel
+  musical continua disponível.
+
+### Validação do Marco E
+
+No Chrome sem janela, testes temporários com mapa de importação verificaram
+WASD e setas, quatro direções, diagonais, colisão parcial e total, repouso,
+retomada, seis quadros, piscar, respiração, profundidade da mesa, vínculo do
+cristal, E, ajuda, acesso rápido e os 11 painéis por clique e Enter.
+Também foi conferido o recorte da folha com um PNG de teste em memória.
+
+O teste de 390 × 844 usou movimento reduzido, eventos de ponteiro sintéticos
+e captura de ponteiro simulada. O Chrome avisou que bloqueou o foco automático
+em um quadro de outra origem. Nenhum erro de execução foi observado.
+Quatro entradas em teclas brancas acionaram quatro osciladores com Web Audio
+simulado. A permanência na mesma tecla não repetiu a nota.
+Na amostra de desktop, 1.200 chamadas de movimento levaram cerca de 7 ms
+em lote, sem medir pintura, GPU ou taxa de quadros.
+
+Para validar manualmente, use [Executar](#executar). Caminhe nos dois sentidos
+em cada eixo, solte as teclas, espere cinco segundos e confira o repouso.
+Faça uma diagonal contra a mesa, contorne-a e observe os pés e o cristal.
+Repita com movimento reduzido. Em celular físico, teste dois dedos, solte
+um deles e confira a direção restante. Confira também foco, fluidez e som real.
+
+## Marco D — Móveis e objetos
 
 Os móveis são desenhos SVG de [js/scene.js](js/scene.js). O cenário do Marco C
 e o carregador de sprites permanecem nos módulos originais. A referência visual

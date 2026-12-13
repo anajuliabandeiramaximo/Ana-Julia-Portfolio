@@ -1,4 +1,5 @@
 // 01 — Importações e estado geral da aplicação.
+import { createCharacter, characterConfig } from './sprites.js';
 import { walkBounds } from './environment.js';
 import { furnitureBounds, objects, keys, renderScene, positionPlayer } from './scene.js';
 import { unlockAudio, toggleAudio, setVolume, playNote } from './audio.js';
@@ -41,6 +42,7 @@ const direction = {
 // 02 — Navegação entre a abertura, o jogo e o modo profissional.
 function clearMovement() {
     held.clear();
+    updateCharacter(0, 0, 0);
 }
 function active() {
     return intro.hidden && !tutorial.open && !panel.open && !game.hidden;
@@ -319,19 +321,21 @@ function canWalk(X, Y) {
         Y > o.y+Math.max(0, o.h-50) && Y < o.y+o.h+12 &&
         X > o.x-12 && X < o.x+o.w+12);
 }
-function movePlayer(dt, t) {
+function movePlayer(dt) {
     let dx = Number(held.has('right')) - Number(held.has('left'));
     let dy = Number(held.has('down')) - Number(held.has('up'));
     // Normalização: andar na diagonal não aumenta a velocidade.
     const length = Math.hypot(dx, dy) || 1;
-    dx = dx/length*150*dt;
-    dy = dy/length*150*dt;
+    const amount = characterConfig.speed*dt/length;
+    dx *= amount;
+    dy *= amount;
+    const startX = x;
+    const startY = y;
     if (canWalk(x+dx, y)) x += dx;
     if (canWalk(x, y+dy)) y += dy;
-    positionPlayer(x, y);
-    const swing = (dx || dy) && !matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.sin(t/80)*2 : 0;
-    $('leg1').setAttribute('transform', `translate(0 ${swing})`);
-    $('leg2').setAttribute('transform', `translate(0 ${-swing})`);
+    // A animação considera somente o deslocamento permitido pela colisão.
+    if (x !== startX || y !== startY) positionPlayer(x, y);
+    updateCharacter(x-startX, y-startY, dt);
 }
 
 // 09 — Detecta a tecla musical sob os pés da personagem.
@@ -378,7 +382,7 @@ function frame(time) {
     const dt = Math.min((time-lastTime)/1000, 0.04);
     lastTime = time;
     if (active() && !document.hidden) {
-        movePlayer(dt, time);
+        movePlayer(dt);
         checkMusicalKey();
         checkNearbyObjects();
     }
@@ -387,6 +391,7 @@ function frame(time) {
 
 // 12 — Inicialização. As funções acima são executadas a partir daqui.
 renderScene(openObject);
+const updateCharacter = createCharacter($('avatar'));
 renderQuickNav();
 renderQuickSection(activeQuickSection);
 positionPlayer(x, y);

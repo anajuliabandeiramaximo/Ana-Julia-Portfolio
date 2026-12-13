@@ -1,4 +1,28 @@
-# Recursos visuais do Marco D
+# Recursos visuais do Marco E
+
+## Personagem jogável — folha opcional
+
+O desenho provisório de `js/scene.js` funciona sem imagens externas. A frente
+preserva o rosto da beta, os perfis usam espelhamento e as costas têm uma
+camada de cabelo própria. O retrato do tutorial permanece separado.
+
+| Parâmetro | Valor |
+| --- | --- |
+| Nome previsto | `naju.png`, PNG RGBA transparente, sem sombra e sem cristal |
+| Folha | 640 × 480 px, 8 colunas × 4 linhas, sem margem nem espaçamento |
+| Quadro | 80 × 120 px, escala 0,6, exibido em 48 × 72 unidades |
+| Âncora | (40, 114) medida do canto superior esquerdo de cada quadro, entre os pés |
+| Linhas de cima para baixo | Frente, esquerda, direita, costas |
+| Colunas 1 e 2 | Repouso com olhos abertos e piscada. Nas costas, repetir o repouso |
+| Colunas 3 a 8 | Caminhada cíclica, três fases por passo, alternando o pé de apoio |
+
+Quando a folha existir, registre a chave `character` em `sprites` com `src`
+apontando para o arquivo real e `sheet: true`. O recorte usa `viewBox`.
+Em caso de falha de carregamento, o SVG permanece disponível. A respiração
+por deslocamento do tronco pertence ao SVG. Na folha, o repouso usa apenas
+os dois quadros indicados. Ajustes de ritmo e escala ficam em `characterConfig`.
+
+## Arte do Marco D
 
 A beta usa arte vetorial em `js/scene.js`, incluindo a estação completa,
 as estantes, o mural, o órgão, o terminal, as mesas, o sofá e os acessórios.
