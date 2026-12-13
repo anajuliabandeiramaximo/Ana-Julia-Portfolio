@@ -1,6 +1,6 @@
 // 01 — Importações e estado geral da aplicação.
 import { walkBounds } from './environment.js';
-import { objects, keys, renderScene, positionPlayer } from './scene.js';
+import { furnitureBounds, objects, keys, renderScene, positionPlayer } from './scene.js';
 import { unlockAudio, toggleAudio, setVolume, playNote } from './audio.js';
 import { content, quickOrder, tutorial as lines } from './content.js';
 import { playIntro, stopIntro } from './intro.js';
@@ -195,6 +195,11 @@ function renderQuickSection(id) {
 // O navegador recebe o gesto de entrada antes do primeiro passo musical.
 $('start').onclick = () => {
     unlockAudio();
+    // A ajuda continua disponível mesmo após concluir ou pular as falas.
+    if (store.get('naju-tutorial') === 'done') {
+        setMode(false);
+        return;
+    }
     showTutorial();
 };
 $('quick').onclick = () => setMode(true);
@@ -307,6 +312,9 @@ $('interact').onclick = () => { if (near) openObject(near.id); };
 function canWalk(X, Y) {
     const { left, right, top, bottom } = walkBounds;
     if (X < left || X > right || Y < top || Y > bottom) return false;
+    // Os móveis decorativos ocupam espaço sem criar novos alvos de interação.
+    if (furnitureBounds.some(o => X > o.x-12 && X < o.x+o.w+12 &&
+        Y > o.y && Y < o.y+o.h+12)) return false;
     return !objects.some(o => o.solid &&
         Y > o.y+Math.max(0, o.h-50) && Y < o.y+o.h+12 &&
         X > o.x-12 && X < o.x+o.w+12);

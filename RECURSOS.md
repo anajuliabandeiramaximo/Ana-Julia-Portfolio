@@ -1,4 +1,9 @@
-# Arte a produzir depois do Marco C
+# Recursos visuais do Marco D
+
+A beta usa arte vetorial em `js/scene.js`, incluindo a estação completa,
+as estantes, o mural, o órgão, o terminal, as mesas, o sofá e os acessórios.
+O catálogo opcional continua vazio. Os PNGs listados abaixo são sugestões
+para substituições futuras e não são necessários para executar a beta.
 
 Esta lista é uma proposta de produção. Nenhum dos PNGs abaixo existe ainda.
 A referência é o espaço lógico de 1000 × 600 do SVG. As dimensões em pixels
@@ -12,7 +17,7 @@ vírgula corresponde a um arquivo independente.
 | Grupo | Chaves de `js/sprites.js` |
 | --- | --- |
 | Ambiente | `background`, `walls`, `window`, `floor`, `lights`, `ivy` |
-| Decoração | `plant` (três vasos), `rug`, `butterfly` |
+| Decoração | `plant` (três vasos), `rug`, `butterfly`, `coffeeTable`, `sofa` |
 | Estantes, computador e mural | `formation`, `awards`, `projects`, `memories` |
 | Terminal, espelho e porta-retrato | `skills`, `mirror`, `about` |
 | Caderno, celular, pasta e órgão | `hobbies`, `contact`, `resume`, `organ` |

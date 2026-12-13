@@ -1,12 +1,40 @@
-# Portfólio da Naju — V0.4 · Marco C
+# Portfólio da Naju — Marco D · beta local
 
-O HUD, o enquadramento e o tutorial foram atualizados sobre a V0.3.
-O cenário continua em SVG interativo. A abertura e o acesso rápido continuam
-usando os módulos e conteúdos existentes.
+Os móveis são desenhos SVG de [js/scene.js](js/scene.js). O cenário do Marco C
+e o carregador de sprites permanecem nos módulos originais. A referência visual
+não é carregada pelo jogo. As fotos do mural são ilustrações decorativas.
+
+A estação de dois monitores, as estantes, o mural, o terminal, o espelho,
+a mesa lateral, os itens da mesa de centro e o órgão mantêm os 11 alvos.
+A mesa de centro e o sofá têm colisões próprias em `furnitureBounds`.
+O sofá ficou à esquerda para deixar o órgão e o tapete visíveis.
+
+## Validar a beta
+
+1. Siga [Executar](#executar). Em uma janela privada nova, escolha Explorar.
+   Termine ou pule o tutorial, recarregue na mesma janela e explore novamente.
+   A abertura permanece e o tutorial só volta pelo botão de ajuda.
+   Sem armazenamento disponível, a conclusão pode se perder ao recarregar.
+2. Passe o mouse e use Tab para conferir os contornos. Abra os 11 painéis
+   com clique ou Enter. Confira também o acesso rápido.
+3. Com WASD ou setas, contorne o sofá e a mesa por cima e por baixo.
+   Confira a sobreposição da personagem e use E perto de cada item da mesa.
+4. Verifique as notas do caminho e do órgão, o voo da borboleta e os controles
+   de toque em um celular. Em telas pequenas, prefira a orientação horizontal
+   para examinar os detalhes.
+
+### Verificação local
+
+No Chrome sem janela, um teste temporário carregou os módulos com um mapa
+de importação e simulou a navegação em janela de 1366 × 850 e quadro de
+390 × 844. Foram verificados o armazenamento entre sessões, a ajuda,
+o acesso rápido, os centros dos 11 alvos, clique e Enter, pontos de colisão,
+a ordem visual da mesa e a contagem de 30 teclas. Som audível, toque físico
+e desempenho em aparelhos modestos ainda exigem validação manual.
 
 ## Marco C — Ambiente 2.5D
 
-O título da barra e da aba agora é “Portifólio - Ana Julia Bandeira Maximo”.
+O título da barra e da aba agora é “Portfólio - Ana Julia Bandeira Maximo”.
 Em telas estreitas, o nome pode ocupar duas linhas ao lado dos controles.
 
 - [js/environment.js](js/environment.js) cria a arte original em grupos SVG.
@@ -111,7 +139,8 @@ continuam dependendo de verificação manual.
   destacados. Ao reordenar as falas, atualize também essa lista.
 - Clique no texto ou em Continuar para completar a frase e novamente para
   avançar. Enter ativa o botão em foco. Voltar, Pular, Esc e ajuda permitem
-  controlar a sequência. Explorar sempre abre o tutorial, inclusive em novas visitas. A conclusão continua registrada em `naju-tutorial`.
+  controlar a sequência. Explorar consulta `naju-tutorial`. Se o valor for `done`,
+  a personagem entra diretamente no escritório. A ajuda reinicia as falas.
 - A fonte local [Pixelify Sans](assets/fonts/PixelifySans.ttf) usa a
   [SIL Open Font License 1.1](assets/fonts/OFL.txt), com fallback monospace.
   Os textos profissionais continuam em fonte de sistema.
@@ -165,7 +194,7 @@ Não é necessário instalar dependências. Não abra o HTML diretamente por fil
 - Clique no logotipo para rever a abertura. Teste a navegação por Tab durante a sequência.
 - Teste com a preferência de movimento reduzido ativada no sistema.
 - Abra a engrenagem, ajuste o volume com as setas, feche com Esc e recarregue para conferir a persistência.
-- Abertura → explorar → tutorial → pular ou avançar; reabrir com ?.
+- Primeira visita → explorar → tutorial → pular ou avançar; reabrir com ?.
 - Andar com WASD/setas e verificar a iluminação das teclas.
 - Caminhe pela parte superior do teclado para ouvir os sustenidos e pela
   inferior para ouvir só as brancas. Teste também as 13 notas do órgão.
