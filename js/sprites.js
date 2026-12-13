@@ -147,9 +147,10 @@ export function createCharacter(avatar) {
         translate(dress, sway, 0);
     }
 
-    return function update(dx, dy, dt) {
+    return function update(dx, dy, dt, sitting = false) {
         const moved = Math.hypot(dx, dy);
-        const walking = moved > 0;
+        const walking = !sitting && moved > 0;
+        if (sitting) direction = 'down';
         if (walking) {
             // Na diagonal livre, o perfil tem prioridade. Uma colisão pode liberar só o eixo Y.
             direction = dx ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
@@ -166,13 +167,14 @@ export function createCharacter(avatar) {
         const breath = animate && rest % config.breathInterval > config.breathInterval*0.74 ? 1 : 0;
         const phase = animate && walking ? (step+0.5)*2*Math.PI/config.walkFrames : null;
         const frame = phase === null ? Number(blink) : config.idleFrames + step;
-        const state = walking ? 'walk' : 'idle';
+        const state = sitting ? 'sitting' : walking ? 'walk' : 'idle';
         const key = `${direction}-${state}-${frame}-${breath}`;
         if (lastPose === key) return;
         lastPose = key;
         Object.assign(avatar.dataset, { direction, state, frame });
         const sheet = part('.character-sheet');
-        if (sheet) sheetFrame(sheet, direction, frame);
+        // A folha de caminhada não inclui a pose sentada.
+        if (sheet && !sitting) sheetFrame(sheet, direction, frame);
         else drawPose(phase, blink, breath);
     };
 }

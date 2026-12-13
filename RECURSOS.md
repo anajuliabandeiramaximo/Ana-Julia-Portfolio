@@ -1,4 +1,19 @@
-# Recursos visuais do Marco E
+# Recursos visuais do Marco F
+
+As teclas, as notas decorativas e o cristal são vetoriais. A rotação usa
+projeção calculada em tempo real. Os arquivos PNG propostos na tabela
+não são dependências da beta. Para trocar a arte das teclas, mantenha a
+projeção dos vértices de cada posição para preservar a área musical.
+
+## Pose sentada provisória
+
+O grupo `#lap` complementa o rosto frontal do SVG mesmo quando a folha de
+caminhada está cadastrada. Para uma futura substituição, preparar
+`naju-sentada.png` em RGBA transparente, 160 × 120 px, dois quadros
+horizontais de 80 × 120 px (olhos abertos, piscada), sem sofá, sombra
+ou cristal. Usar escala 0,6 e âncora (40, 114) entre os sapatos, na posição
+(271, 490) da cena. Desenhar a barra sobre os joelhos, pernas dobradas
+e mãos no colo. A integração desse arquivo ainda será necessária.
 
 ## Personagem jogável — folha opcional
 

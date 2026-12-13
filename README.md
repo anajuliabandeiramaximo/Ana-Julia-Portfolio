@@ -1,4 +1,51 @@
-# Portfólio da Naju — Marco E · beta local
+# Portfólio da Naju — Marco F · beta local
+
+## Caminho musical e cristal
+
+`js/scene.js` usa a mesma curva para projetar os vértices das 18 teclas
+brancas e das 12 pretas. A busca `keyAt` testa os pés nos quadriláteros,
+começando pelas pretas. A sombra do caminho acompanha a nova borda frontal.
+O caminho continua livre para circulação.
+
+`js/app.js` dispara a nota MIDI ao trocar de tecla ou entrar novamente
+no caminho. A luz permanece ao parar. Até três notas decorativas sobem
+durante a execução. O cristal projeta as faces de uma bipirâmide hexagonal,
+com iluminação variável, flutuação e um pulso no halo. A preferência de
+movimento reduzido mantém a luz da tecla e desativa os efeitos de movimento.
+
+## Pausa no sofá
+
+O sofá aceita clique, toque, Enter ou Espaço em foco. Por proximidade, use
+E ou o botão móvel de interação. Ele não altera a contagem dos 11 painéis.
+A mensagem de pausa aparece sem diálogo. E, um novo clique ou uma direção
+levantam a personagem em (271, 526), à frente do sofá.
+
+O controlador em `js/sprites.js` conserva `idle` e `walk` e acrescenta
+`sitting`. Enquanto a personagem está sentada, o assento fixa a posição,
+a caminhada para e a pose frontal mantém respiração e piscadas. A saia,
+os braços e os pés têm desenho próprio. A personagem e o cristal passam
+para a frente do estofado. O deslocamento normal retoma as colisões pelos pés.
+A cadeira e o banco têm apenas âncoras reservadas em `seats`.
+
+### Verificação do Marco F
+
+Em Chrome sem janela, testes temporários com mapa de importação verificaram
+um ponto interno de cada uma das 30 superfícies SVG, luz, frequência de
+oscilador simulada, ausência de disparo duplicado, travessia do caminho,
+mudança das faces, colisões, profundidade, interações e os 11 painéis.
+Também foram exercitados E, Enter, clique sintético, saída por direção e
+botões móveis com captura de ponteiro simulada. No quadro de 390 × 844
+com movimento reduzido, o Chrome sinalizou bloqueio de foco automático
+por se tratar de um quadro de outra origem. Não houve erro de execução.
+
+Para validar manualmente, siga [Executar](#executar). Percorra a curva
+pela borda inferior e depois pela superior. Pare em uma tecla, saia e
+volte. Confira o som, o brilho e a rotação do cristal. Sente pelo teclado
+e levante por uma direção. Repita com toque em aparelho físico. Verifique
+o foco com Tab e o som do órgão. Som real, toque físico e desempenho
+gráfico ainda precisam de avaliação no dispositivo.
+
+## Marco E — Personagem
 
 A personagem usa pixel art provisória em SVG. O retrato do tutorial e o cristal
 continuam independentes. O cenário e os móveis dos marcos C e D foram mantidos.
@@ -19,7 +66,7 @@ continuam independentes. O cenário e os móveis dos marcos C e D foram mantidos
   Apenas a pose é espelhada. O cristal fica centrado 74 unidades acima
   dos pés, além de sua flutuação original. A profundidade usa a posição dos pés.
 - A [grade PNG opcional](RECURSOS.md) ainda não é necessária para jogar.
-  Sentar e tocar o órgão com uma pose própria ficam pendentes. O painel
+  A pose para tocar o órgão permanece pendente. O painel
   musical continua disponível.
 
 ### Validação do Marco E
@@ -252,4 +299,4 @@ Não é necessário instalar dependências. Não abra o HTML diretamente por fil
 - F12 → Console: verificar erros.
 
 ## Limitações / próximos passos
-Ainda é um protótipo vetorial: os sprites definitivos, a rotação 3D real, timbre de órgão, álbum paginado e mural de fotos reais estão pendentes. A imagem conceitual não foi usada como fundo estático. Não foram incluídos currículo privado, fotos pessoais ou fotos de terceiros. Verifique links e informações antes de publicar.
+Ainda é um protótipo vetorial: os sprites definitivos, o timbre de órgão, álbum paginado e mural de fotos reais estão pendentes. A imagem conceitual não foi usada como fundo estático. Não foram incluídos currículo privado, fotos pessoais ou fotos de terceiros. Verifique links e informações antes de publicar.

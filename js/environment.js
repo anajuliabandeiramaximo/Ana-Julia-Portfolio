@@ -284,10 +284,7 @@ function greenery() {
     ].map(([x, length]) => vine(x, 0, length, 1.06)).join('');
 }
 
-export function environment(objects, keys) {
-    const first = keys.find(key => !key.black);
-    const last = keys[keys.length - 1];
-    const width = last.x + last.w - first.x;
+export function environment(objects) {
     const desk = objects.find(object => object.id === 'projects');
     return `
         <g id="environment" pointer-events="none" aria-hidden="true">
@@ -302,8 +299,6 @@ export function environment(objects, keys) {
                 ${glow(774, 241, 97, 89, 'gold', .33)}
                 ${glow(44, 276, 95, 139, 'gold', .44)}
                 ${glow(958, 236, 76, 104, 'gold', .48)}
-                ${glow(first.x + width / 2, first.y + first.h, width * .63, 67, 'lilac', .74)}
-                ${box(first.x + 3, first.y + first.h, width, 7, '#281839', .7)}
             </g>
         </g>`;
 }

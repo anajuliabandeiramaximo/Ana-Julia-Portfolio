@@ -1,7 +1,10 @@
 // 01 — Importações e estado geral da aplicação.
 import { createCharacter, characterConfig } from './sprites.js';
 import { walkBounds } from './environment.js';
-import { furnitureBounds, objects, keys, renderScene, positionPlayer } from './scene.js';
+import {
+    furnitureBounds, objects, keys, keyAt, emitNote, rotateCrystal,
+    sofaSeat, renderScene, positionPlayer
+} from './scene.js';
 import { unlockAudio, toggleAudio, setVolume, playNote } from './audio.js';
 import { content, quickOrder, tutorial as lines } from './content.js';
 import { playIntro, stopIntro } from './intro.js';
@@ -21,6 +24,7 @@ let step = 0;
 let lastTime = 0;
 let previousKey = -1;
 let near = null;
+let sitting = false;
 let wasNearButterfly = false;
 let timer;
 let typing = false;
@@ -42,7 +46,7 @@ const direction = {
 // 02 — Navegação entre a abertura, o jogo e o modo profissional.
 function clearMovement() {
     held.clear();
-    updateCharacter(0, 0, 0);
+    updateCharacter(0, 0, 0, sitting);
 }
 function active() {
     return intro.hidden && !tutorial.open && !panel.open && !game.hidden;
@@ -149,8 +153,27 @@ function advance() {
 }
 
 // 04 — Painéis dos objetos interativos.
+function toggleSeat() {
+    sitting = !sitting;
+    clearMovement();
+    x = sofaSeat.x;
+    y = sitting ? sofaSeat.y : sofaSeat.exitY;
+    positionPlayer(x, y, sitting);
+    const action = sitting ? 'Levantar' : 'Sentar';
+    $('obj-sofa').setAttribute('aria-label', action);
+    $('obj-sofa').querySelector('.object-label').style.display = sitting ? 'none' : '';
+    $('pause-message').hidden = !sitting;
+    checkMusicalKey();
+    checkNearbyObjects(true);
+}
+
 function openObject(id) {
-    if (!content[id] || !active()) return;
+    if (!active()) return;
+    if (id === 'sofa') {
+        toggleSeat();
+        return;
+    }
+    if (!content[id]) return;
     clearMovement();
     visited.add(id);
     $('progress').textContent = `${visited.size} de ${objects.length} objetos explorados`;
@@ -285,6 +308,7 @@ window.addEventListener('keydown', event => {
     if (d) {
         // WASD funciona mesmo após clicar no HUD; setas continuam livres em inputs.
         event.preventDefault();
+        if (sitting) toggleSeat();
         held.add(d);
     }
     if (key === 'e' && !event.repeat && near) {
@@ -302,6 +326,7 @@ for (const button of document.querySelectorAll('[data-dir]')) {
     button.addEventListener('pointerdown', event => {
         event.preventDefault();
         button.setPointerCapture(event.pointerId);
+        if (sitting) toggleSeat();
         held.add(button.dataset.dir);
     });
     for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
@@ -322,6 +347,10 @@ function canWalk(X, Y) {
         X > o.x-12 && X < o.x+o.w+12);
 }
 function movePlayer(dt) {
+    if (sitting) {
+        updateCharacter(0, 0, dt, true);
+        return;
+    }
     let dx = Number(held.has('right')) - Number(held.has('left'));
     let dy = Number(held.has('down')) - Number(held.has('up'));
     // Normalização: andar na diagonal não aumenta a velocidade.
@@ -340,18 +369,19 @@ function movePlayer(dt) {
 
 // 09 — Detecta a tecla musical sob os pés da personagem.
 function checkMusicalKey() {
-    const k = keys.findIndex(key => x >= key.x && x < key.x+key.w && y >= key.y && y < key.y+key.h);
+    const k = keyAt(x, y);
     if (k === previousKey) return;
     if (previousKey >= 0) document.querySelector(`[data-key="${previousKey}"]`)?.classList.remove('played');
     if (k >= 0) {
         document.querySelector(`[data-key="${k}"]`)?.classList.add('played');
         playNote(keys[k].midi);
+        emitNote(x, y, keys[k].black);
     }
     previousKey = k;
 }
 
 // 10 — Detecta o objeto mais próximo e a borboleta.
-function checkNearbyObjects() {
+function checkNearbyObjects(refresh = false) {
     let nearest = null;
     let distance = Infinity;
     for (const o of objects) {
@@ -361,11 +391,15 @@ function checkNearbyObjects() {
             nearest = o;
         }
     }
-    if (nearest !== near) {
+    // O sofá tem uma ação local e não entra na contagem dos painéis.
+    const sofaDistance = Math.hypot(x-249, y-469);
+    if (sitting || sofaDistance < Math.min(distance, 96)) nearest = sofaSeat;
+    if (nearest !== near || refresh) {
         if (near) $('obj-'+near.id).classList.remove('near');
         near = nearest;
         if (near) $('obj-'+near.id).classList.add('near');
-        $('hint').textContent = near ? `E — Explorar ${near.label}` : 'WASD / setas · E para explorar';
+        $('hint').textContent = near === sofaSeat ? (sitting ? '[E] Levantar' : '[E] Sentar') :
+            near ? `E — Explorar ${near.label}` : 'WASD / setas · E para explorar';
     }
     const closeToButterfly = Math.hypot(x-950, y-240) < 125;
     if (closeToButterfly && !wasNearButterfly) {
@@ -381,6 +415,7 @@ function checkNearbyObjects() {
 function frame(time) {
     const dt = Math.min((time-lastTime)/1000, 0.04);
     lastTime = time;
+    if (!document.hidden && !game.hidden) rotateCrystal(time);
     if (active() && !document.hidden) {
         movePlayer(dt);
         checkMusicalKey();

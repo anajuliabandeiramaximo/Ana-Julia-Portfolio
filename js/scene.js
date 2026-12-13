@@ -373,20 +373,124 @@ export const objects = [
     obj('organ', 'Órgão musical', 810, 387, 145, 120, organ())
 ];
 
-// 03 — As teclas pretas ficam um semitom acima da branca à esquerda.
-const whiteKeys = Array.from({ length: 18 }, (_, i) => ({
-    x: 90+i*46, y: 298, w: 44, h: 81,
-    midi: 60+[0, 2, 4, 5, 7, 9, 11][i%7]+12*Math.floor(i/7)
-}));
+// 03 — Coluna ao longo da curva e profundidade entre a borda de trás e a frente.
+function pointOnPath(column, depth) {
+    const angle = (column-2)*Math.PI/14;
+    const x = 90 + column*46 + depth*(column-9)*2.1;
+    const y = 292 + 35*Math.cos(angle) + depth*(68 + 5*Math.cos(angle));
+    return [x, y];
+}
 
-const blackKeys = whiteKeys.flatMap((key, index) => {
-    const next = whiteKeys[index + 1];
-    if (!next || next.midi - key.midi !== 2) return [];
-    return [{ x: key.x + 33, y: key.y, w: 24, h: 42, midi: key.midi + 1, black: true }];
+function makeKey(left, right, depth, midi, black = false) {
+    const points = [
+        pointOnPath(left, 0), pointOnPath(right, 0),
+        pointOnPath(right, depth), pointOnPath(left, depth)
+    ];
+    return { midi, black, points };
+}
+
+const whiteKeys = Array.from({ length: 18 }, (_, i) =>
+    makeKey(i, i+1, 1, 60+[0, 2, 4, 5, 7, 9, 11][i%7]+12*Math.floor(i/7))
+);
+
+const blackKeys = whiteKeys.flatMap((key, i) => {
+    if (whiteKeys[i+1]?.midi !== key.midi+2) return [];
+    return [makeKey(i+0.74, i+1.26, 0.56, key.midi+1, true)];
 });
 
-// A busca pelos pés testa primeiro as pretas, que cobrem parte das brancas.
+// As pretas ficam por cima. O produto vetorial testa os quatro lados do tampo.
 export const keys = [...blackKeys, ...whiteKeys];
+
+export function keyAt(x, y) {
+    return keys.findIndex(({ points }) => points.every(([ax, ay], i) => {
+        const [bx, by] = points[(i+1)%4];
+        return (bx-ax)*(y-ay) >= (by-ay)*(x-ax);
+    }));
+}
+
+function polygon(points, fill, extra = '') {
+    return path(`M${points.join('L')}Z`, fill, extra);
+}
+
+function drawKey({ points, black }, index) {
+    // O ressalto das pretas fica dentro da área que cobre o marfim.
+    const [a, b, baseRight, baseLeft] = points;
+    const inset = ([x, y]) => [x, y-(black ? 4 : 0)];
+    const c = inset(baseRight);
+    const d = inset(baseLeft);
+    const lower = ([x, y]) => [x, y+(black ? 4 : 8)];
+    const type = black ? 'black-key' : 'key-tile';
+    const material = black ? 'ebony' : 'ivory';
+    return `
+        <g class="${type}" data-key="${index}" data-sprite="${black ? 'blackKey' : 'whiteKey'}"
+            fill="url(#${material})" stroke-linejoin="round">
+            ${polygon([a, b, lower(b), lower(c), lower(d), d], black ? '#20162d' : '#604772', 'stroke="#332342"')}
+            ${polygon([d, c, lower(c), lower(d)], black ? '#382842' : '#a589bf', 'stroke="#493256"')}
+            ${polygon([a, b, c, d], 'inherit', 'stroke="#51375e" stroke-width="1.35"')}
+            ${line(a[0]+2, a[1]+2, b[0]-2, b[1]+2, black ? '#ab91bc' : '#fffaff')}
+            ${line(d[0]+2, d[1]-2, c[0]-2, c[1]-2, black ? '#756084' : '#fffaff')}
+        </g>`;
+}
+
+function musicalPath() {
+    const reflections = whiteKeys.map(({ points: [, , c, d] }) => {
+        const x = (c[0]+d[0])/2;
+        const y = (c[1]+d[1])/2;
+        return oval(x, y+9, 53, 14, 'url(#shade)') + oval(x, y+14, 57, 27, 'url(#lilac)', 'opacity=".5"');
+    }).join('');
+    return `
+        <g id="musical-path" pointer-events="none" aria-hidden="true">
+            ${reflections}
+            ${whiteKeys.map((key, i) => drawKey(key, i+blackKeys.length)).join('')}
+            ${blackKeys.map(drawKey).join('')}
+            <g id="notes"></g>
+        </g>`;
+}
+
+// A rotação projeta os seis vértices do equador. Cada lado visível tem uma face superior e outra inferior.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+
+function crystalFaces() {
+    return repeat(6, () => path('M0 0', '#65d64e'));
+}
+
+let lastAngle = -1;
+export function rotateCrystal(time) {
+    const angle = reducedMotion.matches ? 0 : Math.floor(time/33);
+    if (lastAngle === angle) return;
+    lastAngle = angle;
+    const faces = document.getElementById('facets').children;
+    const turn = angle/120*6;
+    const offset = (turn+0.5) % 1 - 0.5;
+    const vertex = i => {
+        const theta = (i-offset)*Math.PI/3;
+        return [10*Math.cos(theta), 2.8*Math.sin(theta)];
+    };
+    for (let i = 0; i < 3; i++) {
+        const light = Math.cos((i+0.5-offset)*Math.PI/3);
+        faces[i*2].setAttribute('fill', `hsl(119 73% ${59-22*light}%)`);
+        faces[i*2+1].setAttribute('fill', `hsl(138 65% ${39-14*light}%)`);
+        const ridge = `L${vertex(i)}L${vertex(i+1)}Z`;
+        faces[i*2].setAttribute('d', 'M0 -14'+ridge);
+        faces[i*2+1].setAttribute('d', 'M0 13'+ridge);
+    }
+}
+
+export function emitNote(x, y, black) {
+    if (reducedMotion.matches) return;
+    const notes = document.getElementById('notes');
+    if (notes.childElementCount >= 3) notes.firstElementChild.remove();
+    const note = document.createElementNS(svg.namespaceURI, 'text');
+    note.setAttribute('x', x+24);
+    note.setAttribute('y', y-12);
+    note.textContent = black ? '♫' : '♪';
+    notes.append(note);
+    setTimeout(() => note.remove(), 750);
+    document.getElementById('crystal-halo').animate(
+        [{ opacity: 1 }, { opacity: 0.45 }], { duration: 360 }
+    );
+}
 
 // A mesa cobre também os vãos entre os objetos. A margem dos pés é aplicada em app.js.
 export const furnitureBounds = [
@@ -398,9 +502,22 @@ export const furnitureBounds = [
 const frontObjects = objects.filter(object => object.y > walkBounds.top)
     .sort((a, b) => (a.y + a.h) - (b.y + b.h));
 
-export function positionPlayer(x, y) {
+// Os apoios da cadeira e do banco são reservas para futuras poses.
+export const seats = {
+    sofa: { id: 'sofa', x: 271, y: 490, exitY: 526 },
+    projects: { x: 281, y: 235 },
+    organ: { x: 883, y: 502 }
+};
+export const sofaSeat = seats.sofa;
+
+export function positionPlayer(x, y, sitting = false) {
     const player = document.getElementById('player');
     player.setAttribute('transform', `translate(${x} ${y})`);
+    if (sitting) {
+        // O assento fica atrás da saia e as pernas caem sobre a borda frontal.
+        document.getElementById('front-furniture').after(player);
+        return;
+    }
     const next = frontObjects.find(object => y < object.y + object.h);
     // O sofá e a mesa entram no mesmo plano que o primeiro item do tampo.
     const reference = next ? document.getElementById(
@@ -415,6 +532,11 @@ export function positionPlayer(x, y) {
 const definitions = `
     <defs>
         ${materials}
+        ${gradient('ivory', ['#ac8dc2', '#e9d6fc', '#fff4ef', '#dec4ef'], true)}
+        ${gradient('ebony', ['#251833', '#584169', '#251831'])}
+        <radialGradient id="jade">
+            <stop stop-color="#afff94"/><stop offset="1" stop-color="#65d64e" stop-opacity="0"/>
+        </radialGradient>
         <filter id="outline" x="-25%" y="-25%" width="150%" height="150%">
             <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="a"/>
             <feFlood flood-color="#9674d4"/>
@@ -449,7 +571,7 @@ function arm(side) {
 }
 
 const charArt = `
-    <ellipse cx="0" cy="0" rx="27" ry="8" fill="url(#shade)"/>
+    <ellipse id="foot-shadow" cx="0" cy="0" rx="27" ry="8" fill="url(#shade)"/>
     <g id="avatar" data-sprite="character" shape-rendering="crispEdges" aria-hidden="true">
         <g id="pose">
             ${foot(-1)}${foot(1)}
@@ -467,6 +589,20 @@ const charArt = `
                 ${arm(1)}
                 <path fill="#211722" d="M-17 -29V-49H-14V-53H-9V-56H9V-53H14V-49H17V-29Z"/>
                 <path fill="#492d35" d="M-14 -44V-49H-10V-52H-3V-50H-8V-47H-11V-44ZM4 -52H10V-50H13V-47H9V-49H4Z"/>
+                <g id="lap" display="none">
+                    <!-- Joelhos dobrados, barra sobre as coxas e mãos no colo. -->
+                    ${oval(0, -11, 25, 6, 'url(#shade)')}
+                    ${[-9, 9].map(x => rect(x-4, -13, 8, 13, '#ad6e52') +
+                        rect(x-5, -3, 11, 5, '#161321') + rect(x-3, -3, 6, 1, '#303456')).join('')}
+                    ${path('M-16 -26H16V-20H19V-17H22V-9H14V-7H-14V-9H-22V-17H-19V-20H-16Z', '#191c36')}
+                    ${path('M-13 -26H13V-19H16V-16H19V-11H11V-9H-11V-11H-19V-16H-16V-19H-13Z', '#303456')}
+                    ${path('M-16 -16H-5V-14H-16ZM6 -16H17V-14H6ZM-1 -14H2V-9H-1Z', '#191c36')}
+                    ${[-1, 1].map(sign => group(`scale(${sign} 1)`, `
+                        ${path('M14 -27H19V-24H22V-17H14Z', '#191c36')}
+                        ${path('M15 -25H19V-22H20V-18H15Z', '#303456')}
+                        ${path('M15 -18H21V-13H13V-11H6V-15H15Z', '#bd7e60')}
+                        ${rect(12, -15, 2, 3, '#ffcf77')}`)).join('')}
+                </g>
                 <g id="front">
                     <path fill="#bd7e60" d="M-12 -29H12V-27H9V-25H5V-23H2V-21H-2V-23H-5V-25H-9V-27H-12Z"/>
                     <path fill="none" stroke="#ffcf77" d="M-6 -29L0 -25L6 -29"/>
@@ -495,32 +631,24 @@ const charArt = `
             </g>
         </g>
     </g>
-    <g transform="translate(0 -74)">
-        <g class="crystal-float"><g class="crystal-spin" data-sprite="crystal">
-            ${path('M0 -12L10 0L0 12L-10 0Z', '#65d64e')}
-            ${path('M0 -12V12L-10 0Z', '#289b35')}
-            ${path('M0 -12L10 0H0Z', '#a8f49b')}
-        </g></g>
+    <g id="gem" transform="translate(0 -74)">
+        <g class="crystal-float">
+            ${oval(0, 0, 21, 22, 'url(#jade)', 'id="crystal-halo" opacity=".45"')}
+            <g data-sprite="crystal"><g id="facets">${crystalFaces()}</g></g>
+        </g>
     </g>`;
 
 // 07 — Montagem do cenário e eventos dos objetos.
 export function renderScene(onObject) {
     // No SVG, desenhamos por último a camada que deve aparecer por cima.
-    const keyboard = keys.map((key, index) => {
-        const color = key.black ? '#252035' : '#f8f5ff';
-        const type = key.black ? 'black-key' : 'key-tile';
-        const sprite = key.black ? 'blackKey' : 'whiteKey';
-        return `
-            <g class="${type}" data-key="${index}" data-sprite="${sprite}" fill="${color}">
-                ${rect(key.x, key.y, key.w, key.h, 'inherit', 'stroke="#5b426b" stroke-width="1"')}
-            </g>`;
-    });
-    const whiteLayer = keyboard.slice(blackKeys.length).join('');
-    const blackLayer = keyboard.slice(0, blackKeys.length).join('');
     const interactiveArt = objects.map(o => `
         ${o.id === 'hobbies' ? `
             <g id="front-furniture" pointer-events="none" aria-hidden="true">
-                <g data-sprite="sofa">${sofa()}</g>
+                <g id="obj-sofa" class="object" data-id="sofa" tabindex="0" role="button"
+                    aria-label="Sentar" pointer-events="all">
+                    <g class="asset" data-sprite="sofa">${sofa()}</g>
+                    <text class="object-label" x="249" y="412" text-anchor="middle">Sentar</text>
+                </g>
                 <g id="coffee-table" data-sprite="coffeeTable">${coffeeTable()}</g>
             </g>` : ''}
         <g class="object" id="obj-${o.id}" data-id="${o.id}" tabindex="0" role="button" aria-label="${o.label}">
@@ -531,7 +659,7 @@ export function renderScene(onObject) {
 
     svg.innerHTML = `
         ${definitions}
-        ${environment(objects, keys)}
+        ${environment(objects)}
         <g id="decorations" pointer-events="none">
             <g data-sprite="plant">${plant(32, 221)}</g>
             <g data-sprite="plant">${plant(700, 219)}</g>
@@ -539,7 +667,7 @@ export function renderScene(onObject) {
                 ${rug(701, 465)}
             </g>
         </g>
-        <g id="musical-path">${whiteLayer}${blackLayer}</g>
+        ${musicalPath()}
         <g id="interactive-objects">
             ${interactiveArt}
             <g id="player" pointer-events="none">${charArt}</g>
@@ -552,6 +680,8 @@ export function renderScene(onObject) {
         </g>
         ${foreground()}`;
 
+    lastAngle = -1;
+    rotateCrystal(0);
     applySprites(svg);
 
     svg.querySelectorAll('.object').forEach(element => {
@@ -559,7 +689,7 @@ export function renderScene(onObject) {
         element.addEventListener('keydown', event => {
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
-                onObject(element.dataset.id);
+                if (!event.repeat) onObject(element.dataset.id);
             }
         });
     });
