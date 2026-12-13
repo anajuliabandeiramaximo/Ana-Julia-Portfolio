@@ -6,6 +6,7 @@ import {
     sofaSeat, renderScene, positionPlayer
 } from './scene.js';
 import { unlockAudio, toggleAudio, setVolume, playNote } from './audio.js';
+import { renderSection } from './panels.js';
 import { content, quickOrder, tutorial as lines } from './content.js';
 import { playIntro, stopIntro } from './intro.js';
 
@@ -177,10 +178,11 @@ function openObject(id) {
     visited.add(id);
     $('progress').textContent = `${visited.size} de ${objects.length} objetos explorados`;
     $('panel-title').textContent = content[id].title;
-    // O HTML vem apenas do arquivo local content.js, não de entradas externas.
-    $('panel-content').innerHTML = content[id].html;
+    renderSection($('panel-content'), id);
     panel.showModal();
-    $('close').focus();
+    panel.scrollTop = 0;
+    const journal = panel.querySelector('.journal');
+    (journal || $('close')).focus({ preventScroll: true });
 }
 
 // 05 — Acesso rápido: cria o menu e exibe apenas uma seção por vez.
@@ -195,7 +197,9 @@ function renderQuickNav() {
     $('quick-nav').querySelectorAll('.quick-tab').forEach(button => {
         button.addEventListener('click', () => {
             renderQuickSection(button.dataset.section);
-            $('quick-title').focus();
+            const journal = $('quick-body').querySelector('.journal');
+            (journal || $('quick-title')).focus();
+            $('quick-title').scrollIntoView({ block: 'nearest' });
         });
     });
 }
@@ -206,7 +210,7 @@ function renderQuickSection(id) {
     $('quick-kicker').textContent = item.title.toUpperCase();
     $('quick-title').textContent = item.title;
     $('quick-subtitle').textContent = item.summary || '';
-    $('quick-body').innerHTML = item.html;
+    renderSection($('quick-body'), id);
     $('quick-nav').querySelectorAll('.quick-tab').forEach(button => {
         const selected = button.dataset.section === id;
         button.classList.toggle('is-active', selected);

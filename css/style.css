@@ -721,9 +721,16 @@ dialog::backdrop {
 
 .panel {
     width: 760px;
+    scroll-padding-top: 96px;
+    overscroll-behavior: contain;
 }
 
 .panel-top {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--surface);
+    box-shadow: 0 -20px var(--surface);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -746,20 +753,346 @@ dialog::backdrop {
     color: var(--muted);
 }
 
-.scrap {
-    background: #eee2fa;
-    color: #352644;
-    padding: 20px;
+/* Leitura compartilhada. As regras ficam restritas aos painéis. */
+[data-reading] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font: 1rem/1.62 system-ui, sans-serif;
+}
+
+[data-reading] h3, .quick-view-header h2 {
+    font-family: var(--pixel);
+    color: var(--white);
+    line-height: 1.2;
+}
+
+[data-reading] h3 {
+    font-size: 1.45rem;
+    margin: 1.2em 0 .65em;
+}
+
+[data-reading] p {
+    color: #e2dcec;
+    margin: .6em 0;
+    max-width: 68ch;
+}
+
+.profile {
+    border-left: 3px solid var(--accent);
+    padding-left: 1em;
+}
+
+.reading-grid, .pinboard {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.reading-card {
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid #624f81;
+    padding: clamp(15px, 2vw, 24px);
+}
+
+.reading-card :is(h3, h4) {
+    color: var(--lav);
+    margin: 0 0 .55em;
+}
+
+.reading-card h4 {
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+
+.reading-card small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: .55rem;
+}
+
+.reading-card img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+[data-reading="projects"] .reading-card:first-child {
+    grid-column: 1 / -1;
+    background: linear-gradient(120deg, #382852, var(--bg));
+    border-color: var(--accent);
+}
+
+.distinction {
+    color: #f2d6a5;
+}
+
+.tags, .courses {
+    list-style: none;
+    padding: 0;
+    margin: 1em 0 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tags li {
+    background: #302641;
     border-radius: 5px;
-    box-shadow: inset 0 0 0 2px #a389c6;
+    padding: 3px 9px;
+    font-size: .875rem;
 }
 
-.scrap h3 {
-    color: #503672;
+.courses li, .channels a {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: .8em;
+    border-bottom: 1px solid #665780;
 }
 
-.scrap p {
-    color: #352644;
+.courses strong {
+    white-space: nowrap;
+    color: var(--lav);
+}
+
+.reading-card a {
+    display: inline-block;
+    margin-top: 1em;
+}
+
+.channels {
+    margin-top: 1.5em;
+}
+
+[data-reading="contact"] .channels {
+    margin: 0 auto;
+    padding: 18px 16px 32px;
+    max-width: 350px;
+    background: linear-gradient(150deg, #362851, var(--bg) 70%);
+    border: 4px solid #8c75b7;
+    border-radius: 34px;
+    text-align: center;
+}
+
+[data-reading="contact"] .channels::before {
+    content: "";
+    display: block;
+    margin: 0 auto 24px;
+    width: 65px;
+    height: 6px;
+    border-radius: 4px;
+    background: var(--bg);
+}
+
+.initials {
+    margin: auto;
+    width: 68px;
+    border-radius: 50%;
+    font: 700 28px/68px var(--pixel);
+    background: var(--lav);
+    color: var(--surface);
+}
+
+.channels a {
+    margin-top: 10px;
+    background: #302641;
+    border-radius: 10px;
+    color: var(--white);
+}
+
+.channels a:hover {
+    background: #503969;
+}
+
+/* Álbum de papel com lombada, fita e marcador. */
+.journal {
+    margin: 8px 4px;
+    outline-offset: 5px;
+}
+
+.journal:focus-visible, #quick-title:focus-visible {
+    outline: 2px solid var(--lav);
+}
+
+.spread {
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 9px solid #b99cde;
+    border-radius: 15px;
+    box-shadow: 0 5px #755791, 0 10px 14px #100e1777;
+    background: #e7d7fa;
+    color: #54396b;
+}
+
+.paper {
+    position: relative;
+    min-height: clamp(260px, 32vw, 355px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px clamp(14px, 3vw, 38px);
+    border-radius: 8px;
+    background: #fcf7ec;
+}
+
+.cover-art {
+    border-right: 2px solid #b398c8;
+    box-shadow: inset -15px 0 16px -15px #9f7aa9;
+}
+
+.cover-art::before {
+    content: "✦  ·  ✧";
+    position: absolute;
+    top: 8%;
+    left: 10%;
+    color: #9461a5;
+    transform: rotate(-12deg);
+}
+
+.cover-art::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: 12%;
+    width: 18px;
+    height: 40px;
+    background: #be779e;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+}
+
+.cover-art h3 {
+    margin: .7em 0 .45em;
+    color: #54396b;
+    font-size: clamp(22px, 2.4vw, 30px);
+}
+
+.sticker {
+    width: 88px;
+    max-width: 70%;
+    fill: #eda6c4;
+    stroke: #502d64;
+    transform: rotate(-9deg);
+    filter: drop-shadow(2px 3px 0 white) drop-shadow(1px 2px 1px #5b3f6b55);
+}
+
+.entry {
+    background: repeating-linear-gradient(transparent 0 28px, #ac8cc52b 28px 29px), #fcf7ec;
+    box-shadow: inset 16px 0 15px -14px #a080ac;
+    animation: open-page .24s ease-out;
+    transform-origin: left;
+}
+
+.entry p {
+    font: italic 1.18rem/1.55 Georgia, serif;
+    color: #54396b;
+}
+
+.entry small {
+    margin-top: 14px;
+}
+
+@keyframes open-page {
+    from { opacity: .5; transform: perspective(800px) rotateY(-12deg); }
+}
+
+.page-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    gap: 6px;
+}
+
+.page-controls button {
+    padding: 10px;
+    min-height: 44px;
+    font: 18px var(--pixel);
+}
+
+.page-controls [aria-disabled="true"] {
+    color: var(--muted);
+    background: var(--surface);
+    cursor: default;
+}
+
+/* Cartões ilustrados presos a um mural de cortiça. */
+.pinboard {
+    background: radial-gradient(#52345544 1px, transparent 1px) 0 0 / 7px 7px, #925f6b;
+    border: 6px solid #64425e;
+    padding: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+    gap: 22px;
+}
+
+.pinboard figure {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 18px;
+    background: #fff7e9;
+    box-shadow: 2px 5px 5px #29163266;
+    color: #40274b;
+    transform: rotate(-1.5deg);
+}
+
+.pinboard figure::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 36%;
+    width: 28%;
+    height: 20px;
+    background: #e7d1f4dd;
+    transform: rotate(-6deg);
+}
+
+.print {
+    display: grid;
+    place-items: center;
+    height: 125px;
+    background: linear-gradient(140deg, #d1b8f7, #f2d5de);
+}
+
+.pinboard figure:nth-child(even) {
+    transform: rotate(2deg);
+    background: #fff0be;
+}
+
+.pinboard figure:nth-child(even) .print {
+    background: #bbd9d2;
+}
+
+.pinboard figure:nth-child(even) .sticker {
+    fill: #ffe090;
+}
+
+.pinboard figcaption {
+    padding: 10px 4px 0;
+    font-size: .94rem;
+}
+
+.pinboard strong {
+    display: block;
+    font: bold 1.2rem/1.2 var(--pixel);
+    margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+    .panel { padding: 12px; }
+    .spread { grid-template-columns: 1fr; border-width: 6px; }
+    .paper { min-height: 0; padding: 20px 14px; }
+    .cover-art { border: 0; border-bottom: 2px solid #b398c8; box-shadow: none; }
+    .entry { box-shadow: inset 0 12px 12px -12px #a080ac; }
+    .cover-art .sticker { width: 60px; }
+    .page-controls button { font-size: 15px; padding: 6px; }
+    .page-controls { font-size: 14px; }
+    .quick-tab, .quick-view, .quick-sidebar { min-width: 0; overflow-wrap: anywhere; }
+    .quick-tab-icon { display: none; }
 }
 
 .piano {
@@ -906,38 +1239,6 @@ dialog::backdrop {
 
 .quick-body > p {
     margin: 0 0 1em;
-}
-
-.quick-block {
-    padding: 17px 0;
-    border-bottom: 1px solid #9674d433;
-}
-
-.quick-block:first-child {
-    padding-top: 0;
-}
-
-.quick-block:last-child {
-    border-bottom: 0;
-}
-
-.quick-block h3 {
-    margin: 0 0 8px;
-    font-size: 19px;
-    color: var(--lav);
-}
-
-.quick-block p {
-    margin: 0 0 10px;
-}
-
-.quick-block p:last-child {
-    margin-bottom: 0;
-}
-
-.tech {
-    color: var(--muted);
-    font-size: 14px;
 }
 
 /* 07 — Animações */

@@ -1,4 +1,12 @@
-# Recursos visuais do Marco F
+# Recursos visuais do Marco G
+
+O caderninho e o mural usam desenhos SVG originais em `js/panels.js`.
+A lombada, as folhas, as fitas e os cartões são estilos em `css/style.css`.
+Nenhuma foto pessoal ou captura externa foi adicionada. Os arquivos de
+galeria sugeridos abaixo continuam opcionais. Para incluir fotos, confirmar
+autorização de uso e preparar descrições acessíveis de cada registro.
+
+## Marco F
 
 As teclas, as notas decorativas e o cristal são vetoriais. A rotação usa
 projeção calculada em tempo real. Os arquivos PNG propostos na tabela

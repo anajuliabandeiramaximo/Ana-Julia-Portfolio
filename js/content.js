@@ -1,105 +1,147 @@
-// Conteúdo compartilhado pelo escritório e pelo acesso rápido.
-// Edite os textos aqui, sem precisar mudar a lógica do jogo.
+// Dados locais compartilhados pelos painéis e pelo acesso rápido.
+// Inclua apenas links públicos e contribuições com autoria confirmada.
+const name = 'Ana Julia Bandeira Maximo';
+const profile = [
+    'Oi! Eu sou a Naju. Estudo Análise e Desenvolvimento de Sistemas na Unicamp e sou técnica em Informática pelo CEMEP.',
+    'Tenho interesse em desenvolvimento de software, inteligência artificial e dados. Gosto de explorar como uma interface pode ajudar alguém a aprender, seja em um jogo educativo ou em um ambiente interativo como este escritório.'
+];
+
+const distinction = '1º lugar na FEMIC 2024';
+const projects = [
+    {
+        title: 'KidSegura', highlight: distinction, context: 'Iniciação científica · CEMEP · 2024',
+        description: 'Site de conscientização e prevenção do abuso sexual infantil. O projeto reúne orientações para responsáveis e atividades educativas, como o jogo do Semáforo.',
+        contribution: 'Participei da construção das interfaces, da navegação e dos jogos educativos. Também contribuí para a documentação científica e a análise dos formulários de validação e usabilidade.',
+        tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Python', 'Django'],
+        links: [{ label: 'Apresentação científica', url: 'https://feccif.com.br/feira-virtual-2024/ciencias-sociais-aplicadas/sa24073kidsegura-site-para-conscientizacao-e-prevencao-de-abusos-sexuais-na-infancia/' }]
+    },
+    {
+        title: 'FT Coin', context: 'Projeto acadêmico',
+        description: 'Projeto em Java para praticar a programação orientada a objetos.',
+        tech: ['Java']
+    },
+    {
+        title: 'Acerte a Toupeira', context: 'Programação Web · Unicamp',
+        description: 'Jogo de reflexos inspirado em Whac-a-Mole. O desafio é acertar as toupeiras que aparecem no tabuleiro antes que o tempo acabe.',
+        contribution: 'Trabalhei no tabuleiro, na adaptação da interface e na lógica de níveis, pontuação, temporizador e pausa.',
+        tech: ['HTML', 'CSS', 'JavaScript']
+    },
+    {
+        title: 'Portfólio da Naju', context: 'Projeto pessoal',
+        description: 'Escritório 2.5D com tutorial RPG, objetos interativos e um caminho que toca notas conforme a personagem anda.',
+        contribution: 'Organizei o código em módulos e desenvolvi o projeto em etapas com Git. Integrei animações, movimento, colisões e áudio, com navegação por teclado, opção de movimento reduzido e acesso direto aos conteúdos.',
+        tech: ['HTML', 'CSS', 'JavaScript', 'Web Audio API', 'SVG', 'Git']
+    }
+];
+
+const education = [
+    { title: 'Análise e Desenvolvimento de Sistemas', context: 'Unicamp', description: 'Início em 2025, com conclusão prevista para julho de 2028.' },
+    { title: 'Técnico em Informática', context: 'CEMEP', description: 'Fevereiro de 2022 a dezembro de 2024.' }
+];
+
+const courses = [
+    ['Implantação de Serviços de IA em Nuvem', 40],
+    ['Fundamentos em Programação Mobile em Kotlin', 120],
+    ['Implantação de Serviços em Nuvem', 40],
+    ['Programação de Banco de Dados', 120],
+    ['Desenvolvimento em JavaScript', 60]
+];
+
+const awards = [
+    { title: distinction, context: 'Premiação', description: 'Projeto KidSegura.' },
+    { title: 'Microsoft Certified: Azure AI Fundamentals', context: 'Certificação profissional', description: 'AI-900 · Setembro de 2023.' }
+];
+
+
+const skills = [
+    { title: 'Linguagens de programação', tech: ['C', 'Java', 'Python', 'JavaScript', 'PHP', 'C#', 'Kotlin'] },
+    { title: 'Desenvolvimento web', tech: ['HTML', 'CSS', 'Bootstrap', 'Django'] },
+    { title: 'Bancos de dados', tech: ['SQL', 'SQL Server'] },
+    { title: 'Inteligência artificial e dados', tech: ['Fundamentos de machine learning', 'IA no Microsoft Azure'] },
+    { title: 'Ferramentas', tech: ['Git', 'GitHub'] },
+    { title: 'Engenharia de software', tech: ['Programação orientada a objetos', 'Modularização', 'Controle de versão'] }
+];
+
+const experience = [
+    {
+        title: 'Coordenadora de oficinas', context: 'ASAS · 2025–2026',
+        description: 'Comecei como oficineira voluntária e passei a coordenar oficinas de inteligência emocional e orientação de carreira para estudantes do Ensino Fundamental da rede pública.'
+    },
+    {
+        title: 'Pesquisadora e desenvolvedora web', context: 'CEMEP · Fevereiro a outubro de 2024',
+        description: projects[0].contribution, highlight: projects[0].title
+    }
+];
+
+const contacts = [
+    { label: 'GitHub', url: 'https://github.com/anajuliabandeiramaximo' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ana-julia-bandeira-maximo/' }
+];
+
+const pages = [
+    ['Meu pequeno universo', 'Nem tudo sobre mim cabe em um currículo…', 'butterfly'],
+    ['Entre notas musicais', 'Comecei a tocar órgão aos seis anos. Gosto de experimentar partituras.', 'music'],
+    ['Palavras que guardo', 'Também gosto de escrever poesia e pequenos textos autorais.', 'pen'],
+    ['Mundos que exploro', 'Entre os jogos que mais me interessam estão os simuladores de vida, como The Sims.', 'pad'],
+    ['Um pouquinho de mim', 'Cozinhar e assistir a séries também fazem parte do meu tempo livre.', 'cup']
+];
+
+const memories = [
+    { title: projects[0].title, caption: 'Pesquisa e desenvolvimento web no CEMEP · 2024', art: 'code' },
+    { title: awards[0].title, caption: awards[0].description, art: 'star' },
+    { title: 'Unicamp', caption: education[0].title, art: 'book' },
+    { title: experience[0].context, caption: 'Da atuação voluntária à coordenação de oficinas.', art: 'butterfly' },
+    { title: 'Bragantec', caption: 'Participação na feira científica.', art: 'pen' }
+];
+
+// A ordem dos blocos também define a leitura do currículo sem PDF.
 export const content = {
     about: {
-        title: 'Sobre mim', icon: '♡',
-        summary: 'Minha trajetória e meus interesses na tecnologia.',
-        html: `
-            <p>Oi! Eu sou a Naju, estudante de Análise e Desenvolvimento de Sistemas na Unicamp e técnica em Informática pelo CEMEP.</p>
-            <p>Tenho interesse em desenvolvimento de software, inteligência artificial e dados.</p>`
+        title: 'Sobre mim', icon: '♡', summary: name,
+        profile, groups: [{ heading: 'Experiências', cards: experience }]
     },
     projects: {
-        title: 'Meus projetos', icon: '✦',
-        summary: 'Projetos acadêmicos, pessoais e experiências práticas.',
-        html: `
-            <article class="quick-block">
-                <h3>KidSegura · 2024</h3>
-                <p>Projeto de iniciação científica voltado à conscientização e prevenção de abusos sexuais na infância. Contribuí para interfaces, navegação, funcionalidades educativas, documentação e análise de usabilidade.</p>
-                <p class="tech">HTML · CSS · JavaScript · Bootstrap · Python · Django</p>
-                <a href="https://feccif.com.br/feira-virtual-2024/ciencias-sociais-aplicadas/sa24073kidsegura-site-para-conscientizacao-e-prevencao-de-abusos-sexuais-na-infancia/" target="_blank" rel="noopener noreferrer">Apresentação científica ↗</a>
-            </article>
-            <article class="quick-block">
-                <h3>Acerte a Toupeira</h3>
-                <p>Jogo acadêmico de programação web. Detalhes e imagens a revisar.</p>
-            </article>
-            <article class="quick-block">
-                <h3>FT Coin</h3>
-                <p>Projeto acadêmico em Java. Contribuições individuais a revisar antes da publicação.</p>
-            </article>`
+        title: 'Meus projetos', icon: '✦', summary: 'Pesquisa, programação e projetos pessoais.',
+        groups: [{ cards: projects }]
     },
     formation: {
-        title: 'Formação', icon: '✎',
-        summary: 'Formação acadêmica e cursos complementares.',
-        html: `
-            <article class="quick-block"><h3>Unicamp — ADS</h3><p>2025 · previsão de conclusão: julho de 2028.</p></article>
-            <article class="quick-block"><h3>CEMEP — Técnico em Informática</h3><p>2022–2024.</p></article>
-            <article class="quick-block"><h3>Cursos complementares</h3><p>SENAI: IA em nuvem, Kotlin, serviços em nuvem, SQL Server e JavaScript.</p></article>`
+        title: 'Formação', icon: '✎', summary: 'Trajetória acadêmica e cursos complementares.',
+        groups: [{ cards: education }], courses
     },
     awards: {
-        title: 'Conquistas', icon: '★',
-        summary: 'Premiações e certificações.',
-        html: `
-            <article class="quick-block"><h3>1º lugar — FEMIC 2024</h3><p>Projeto KidSegura.</p></article>
-            <article class="quick-block"><h3>Microsoft Certified: Azure AI Fundamentals</h3><p>AI-900 · setembro de 2023.</p></article>`
+        title: 'Conquistas', icon: '★', summary: 'Premiação e certificação profissional.',
+        groups: [{ cards: awards }]
     },
     skills: {
-        title: 'Habilidades', icon: '⌘',
-        summary: 'Tecnologias estudadas e utilizadas em projetos.',
-        html: `
-            <article class="quick-block"><h3>Programação</h3><p>C, Java, Python, JavaScript, PHP, C# e Kotlin — experiências acadêmicas e cursos.</p></article>
-            <article class="quick-block"><h3>Web e dados</h3><p>HTML, CSS, Bootstrap, Django, SQL Server e Git.</p></article>
-            <article class="quick-block"><h3>IA e nuvem</h3><p>Fundamentos de Azure e machine learning.</p></article>`
+        title: 'Habilidades', icon: '⌘', summary: 'Tecnologias e práticas estudadas em cursos e projetos.',
+        groups: [{ cards: skills }]
     },
     memories: {
-        title: 'Mural de memórias', icon: '✿',
-        summary: 'Experiências e momentos importantes da minha trajetória.',
-        html: `
-            <article class="quick-block"><h3>ASAS · 2025–2026</h3><p>De oficineira voluntária a coordenadora de oficinas de inteligência emocional e orientação de carreira.</p></article>
-            <article class="quick-block"><h3>KidSegura · 2024</h3><p>Pesquisa e desenvolvimento web no CEMEP.</p></article>
-            <article class="quick-block"><h3>Bragantec</h3><p>Espaço reservado para registros acadêmicos autorizados.</p></article>
-            <p class="small">As fotografias reais serão incluídas após revisão e autorização.</p>`
+        title: 'Mural de memórias', icon: '✿', summary: 'Minha trajetória acadêmica em ilustrações.', memories
     },
     hobbies: {
-        title: 'Naju além do código ♡', icon: '♫',
-        summary: 'Meus interesses fora da programação.',
-        html: `
-            <div class="scrap">
-                <p><em>Nem tudo sobre mim cabe em um currículo...</em></p>
-                <h3>♫ Música</h3><p>Minha história com o órgão musical começou aos seis anos.</p>
-                <h3>✎ Escrita</h3><p>Poesia e pequenos textos autorais.</p>
-                <h3>✧ Jogos</h3><p>Simuladores de vida, como The Sims.</p>
-                <h3>♡ Outros interesses</h3><p>Culinária, séries e curiosidades.</p>
-            </div>`
+        title: 'Naju além do código ♡', icon: '♫', summary: 'Meu caderninho de hobbies.', pages
     },
     resume: {
-        title: 'Currículo', icon: '▣',
-        summary: 'Versão pública do currículo.',
-        html: `<p>A versão pública do currículo será disponibilizada após revisão dos dados pessoais.</p>`
+        title: 'Currículo', icon: '▣', summary: 'Formação, experiências e competências.',
+        name, profile, contacts,
+        groups: [
+            { heading: 'Experiências', cards: experience },
+            { heading: 'Formação', cards: education },
+            { heading: 'Conquistas', cards: awards },
+            { heading: 'Habilidades', cards: skills }
+        ]
     },
     contact: {
-        title: 'Contato', icon: '✉',
-        summary: 'Links profissionais.',
-        html: `
-            <p><a href="https://github.com/anajuliabandeiramaximo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-            <p><a href="https://www.linkedin.com/in/ana-julia-bandeira-maximo/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>`
+        title: 'Contato', icon: '✉', summary: 'Meus perfis profissionais.', contacts
     },
     mirror: {
-        title: 'Espelho', icon: '✧', summary: 'Uma pequena referência a Undertale.',
-        html: `<p>Apesar de tudo, ainda é você.</p><p class="small">— Undertale</p>`
+        title: 'Espelho', icon: '✧', quote: 'Apesar de tudo, ainda é você.', source: 'Undertale'
     },
     organ: {
-        title: 'Órgão musical', icon: '♫', summary: 'Instrumento interativo.',
-        html: `
-            <p>Toque nas teclas para ouvir. O som e o volume ficam na barra superior.</p>
-            <div class="piano">
-                ${['Dó', 'Dó♯', 'Ré', 'Ré♯', 'Mi', 'Fá', 'Fá♯', 'Sol', 'Sol♯', 'Lá', 'Lá♯', 'Si', 'Dó']
-                    .map((name, index) => {
-                        const sharp = name.endsWith('♯');
-                        const label = index === 12 ? 'Dó agudo' : name.replace('♯', ' sustenido');
-                        return `<button data-note="${60 + index}" aria-label="${label}"
-                            class="${sharp ? 'sharp' : 'natural'}">${name}</button>`;
-                    }).join('')}
-            </div>`
+        title: 'Órgão musical', icon: '♫',
+        instructions: 'Toque nas teclas para ouvir. O som e o volume ficam na barra superior.',
+        notes: ['Dó', 'Dó♯', 'Ré', 'Ré♯', 'Mi', 'Fá', 'Fá♯', 'Sol', 'Sol♯', 'Lá', 'Lá♯', 'Si', 'Dó']
     }
 };
 

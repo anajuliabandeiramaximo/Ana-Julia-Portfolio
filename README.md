@@ -1,4 +1,54 @@
-# Portfólio da Naju — Marco F · beta local
+# Portfólio da Naju — Marco G · beta local
+
+## Edição do conteúdo
+
+Edite as informações em [js/content.js](js/content.js). O objeto `content`
+associa cada objeto interativo à sua seção. `quickOrder` define as nove
+seções do menu. O currículo reúne os mesmos dados de perfil, experiência,
+formação, conquistas, habilidades e contatos, sem exigir um PDF.
+
+[js/panels.js](js/panels.js) cria a apresentação dos dados com
+`renderSection(root, id)`. O diálogo e a área profissional usam essa função.
+Em projetos, `title`, `context`, `description`, `contribution`, `highlight`
+e `tech` descrevem o trabalho. Quando houver material autorizado, use
+`image` com `src` e `alt`, e `links` com pares `label` e `url` HTTPS.
+Campos opcionais ausentes não geram botões ou avisos para visitantes.
+
+As páginas de `pages` têm título, texto e chave de ilustração. O mural usa
+`memories`. Os desenhos SVG são decorativos. O caderninho abre na primeira
+página e responde a Anterior, Próxima e setas horizontais com o foco no livro.
+
+## Revisão pendente antes da publicação
+
+- Conferir FT Coin com o código e o histórico de autoria. Carteira, DAO,
+  implementação em memória, padrões, documentação e testes não foram
+  atribuídos individualmente. Revisar também Acerte a Toupeira com os arquivos
+  originais da disciplina. O texto atual segue o material fornecido.
+- Confirmar repositórios, demonstrações, capturas, pôster e relatório público
+  do KidSegura. A apresentação científica e o GitHub retornaram HTTP 200.
+  O LinkedIn retornou 999 no teste automático. Conferir o perfil manualmente.
+- Revisar os cinco textos do caderninho e selecionar fotos e legendas
+  autorizadas para o mural. Conferir os detalhes da Bragantec.
+- Revisar datas, formação e experiências antes de divulgar. Só habilitar
+  visualização e download de PDF após aprovação de uma versão pública.
+
+## Validação do Marco G
+
+Em Chrome sem janela, testes temporários com mapa de importação cobriram
+1366 × 850, 390 × 844 e 320 × 568. Foram verificados os 11 painéis, nove
+seções de acesso rápido sem tutorial, equivalência dos textos, cinco páginas,
+galeria, rolagem do currículo, foco do caderninho, ausência de transbordamento
+horizontal e bloqueio de movimento. O fechamento foi testado pelo botão e
+por `requestClose()`. O navegador sinalizou bloqueio de foco automático
+nos quadros móveis de teste. A regressão em desktop incluiu o sofá sem
+mensagem, o caminho musical com áudio simulado, a personagem e o cristal.
+
+Para validar manualmente, siga [Executar](#executar). Abra o acesso rápido
+na introdução, navegue com Tab e Enter, teste os links e volte ao escritório.
+Abra o livro, alterne páginas com as setas e pressione Esc. Confira o retorno
+do foco à cena, a leitura em celular real e o som do órgão.
+
+## Marco F — Caminho musical e sofá
 
 ## Caminho musical e cristal
 
@@ -264,7 +314,8 @@ Não é necessário instalar dependências. Não abra o HTML diretamente por fil
 - `js/sprites.js` — catálogo opcional e carregamento de imagens dentro do SVG.
 - `js/scene.js`: composição SVG, posições, objetos e filtros.
 - `js/audio.js`: síntese das notas via Web Audio API.
-- `js/content.js`: conteúdo compartilhado e diálogos.
+- `js/content.js` — dados compartilhados e falas do tutorial.
+- `js/panels.js` — cartões, álbum, mural, perfis e instrumento.
 - `ESPECIFICACOES.md`: documento mestre original.
 - `referencias/conceito.png`: referência visual, não cenário jogável.
 
@@ -299,4 +350,4 @@ Não é necessário instalar dependências. Não abra o HTML diretamente por fil
 - F12 → Console: verificar erros.
 
 ## Limitações / próximos passos
-Ainda é um protótipo vetorial: os sprites definitivos, o timbre de órgão, álbum paginado e mural de fotos reais estão pendentes. A imagem conceitual não foi usada como fundo estático. Não foram incluídos currículo privado, fotos pessoais ou fotos de terceiros. Verifique links e informações antes de publicar.
+Ainda é um protótipo vetorial: os sprites definitivos, o timbre de órgão e o mural de fotos reais estão pendentes. A imagem conceitual não foi usada como fundo estático. Não foram incluídos currículo privado, fotos pessoais ou fotos de terceiros. Verifique links e informações antes de publicar.
