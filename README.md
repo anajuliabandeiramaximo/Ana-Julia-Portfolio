@@ -66,7 +66,8 @@ a tecla Esc e o retorno de foco. Validar reprodução e qualidade das mídias
 quando os arquivos forem fornecidos.
 
 As páginas de `pages` têm título, texto e chave de ilustração. O mural usa
-`memories`. Os desenhos SVG são decorativos. O caderninho abre na primeira
+`memories` para exibir quatro fotos e a prévia do certificado. As fotos
+abrem em tamanho original e o certificado abre em PDF. O caderninho abre na primeira
 página e responde a Anterior, Próxima e setas horizontais com o foco no livro.
 
 ## Revisão pendente antes da publicação
@@ -74,11 +75,11 @@ página e responde a Anterior, Próxima e setas horizontais com o foco no livro.
 - O GitHub respondeu HTTP 200 para KidSegura, FT Coin e Acerte a Toupeira.
   O endereço oficial do portfólio retornou 404 sem autenticação. Conferir
   visibilidade e endereço antes de remover o aviso em `repositoryNote`.
-- Confirmar demonstrações, capturas, pôster e relatório público
+- Confirmar demonstrações, capturas e relatório público
   do KidSegura. A apresentação científica retornou HTTP 200.
   O LinkedIn retornou 999 no teste automático. Conferir o perfil manualmente.
-- Revisar os cinco textos do caderninho e selecionar fotos e legendas
-  autorizadas para o mural. Conferir os detalhes da Bragantec.
+- Antes de publicar, confirmar a autorização de uso das imagens de terceiros,
+  em especial a foto coletiva do ASAS.
 - Revisar datas, formação e experiências antes de divulgar.
 
 ## Validação do Marco G
@@ -194,7 +195,7 @@ um deles e confira a direção restante. Confira também foco, fluidez e som rea
 
 Os móveis são desenhos SVG de [js/scene.js](js/scene.js). O cenário do Marco C
 e o carregador de sprites permanecem nos módulos originais. A referência visual
-não é carregada pelo jogo. As fotos do mural são ilustrações decorativas.
+não é carregada pelo jogo. O mural no cenário usa ilustrações. O painel aberto mostra as fotos.
 
 A estação de dois monitores, as estantes, o mural, o terminal, o espelho,
 a mesa lateral, os itens da mesa de centro e o órgão mantêm os 11 alvos.
@@ -399,4 +400,4 @@ Não é necessário instalar dependências. Não abra o HTML diretamente por fil
 - F12 → Console: verificar erros.
 
 ## Limitações / próximos passos
-Ainda é um protótipo vetorial: os sprites definitivos, o timbre de órgão e o mural de fotos reais estão pendentes. A imagem conceitual não foi usada como fundo estático. Não foram incluídos currículo privado, fotos pessoais ou fotos de terceiros. Verifique links e informações antes de publicar.
+Ainda é um protótipo vetorial: os sprites definitivos e o timbre de órgão estão pendentes. A imagem conceitual não foi usada como fundo estático. Verifique links e informações antes de publicar.

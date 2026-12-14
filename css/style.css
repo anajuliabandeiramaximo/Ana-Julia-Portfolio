@@ -1278,24 +1278,52 @@ dialog::backdrop {
     transform: rotate(-6deg);
 }
 
-.print {
-    display: grid;
-    place-items: center;
-    height: 125px;
-    background: linear-gradient(140deg, #d1b8f7, #f2d5de);
+.memory-link {
+    display: block;
+}
+
+.memory-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pinboard .memory-link img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: white;
+}
+
+.pinboard img[src$="faculdade-tecnologia.jpg"] {
+    object-position: center 34%;
+}
+
+.pinboard img[src$="poster.jpg"] {
+    object-position: center 22%;
+}
+
+/* Exibe o documento inteiro, sem recortar o título ou o QR de validação. */
+.pinboard .memory-link[href$=".pdf"] img {
+    object-fit: contain;
+}
+
+[data-reading="awards"] .reading-card a {
+    display: block;
+}
+
+[data-reading="awards"] .reading-card a span,
+[data-reading="awards"] .reading-card a:not(.memory-link) {
+    display: block;
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    text-align: center;
 }
 
 .pinboard figure:nth-child(even) {
     transform: rotate(2deg);
     background: #fff0be;
-}
-
-.pinboard figure:nth-child(even) .print {
-    background: #bbd9d2;
-}
-
-.pinboard figure:nth-child(even) .sticker {
-    fill: #ffe090;
 }
 
 .pinboard figcaption {

@@ -1,10 +1,11 @@
 # Recursos visuais do Marco G
 
-O caderninho e o mural usam desenhos SVG originais em `js/panels.js`.
-A lombada, as folhas, as fitas e os cartões são estilos em `css/style.css`.
-Nenhuma foto pessoal ou captura externa foi adicionada. Os arquivos de
-galeria sugeridos abaixo continuam opcionais. Para incluir fotos, confirmar
-autorização de uso e preparar descrições acessíveis de cada registro.
+O caderninho mantém os adesivos SVG. No painel do mural, as fotos de
+Bragantec, Faculdade de Tecnologia e ASAS estão em `assets/memories/`.
+A foto do pôster fica em `assets/projects/kidsegura/poster.jpg`.
+O mural e a seção Conquistas compartilham `assets/awards/femic-2024.png`,
+prévia renderizada do certificado original `assets/awards/femic-2024.pdf`.
+O enquadramento das miniaturas é definido em CSS.
 
 ## Marco F
 

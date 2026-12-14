@@ -11,12 +11,21 @@ function links(items = []) {
         </a>`).join('');
 }
 
+// As fotos abrem em tamanho original. A prévia do certificado leva ao PDF.
+function mediaLink(image, label = '') {
+    return `<a class="memory-link" href="${escape(image.url || image.src)}"
+        target="_blank" rel="noopener noreferrer">
+        <img src="${escape(image.src)}" alt="${escape(image.alt)}" loading="lazy" decoding="async">
+        ${label ? `<span>${escape(label)} ↗</span>` : ''}
+    </a>`;
+}
+
 function card(item, heading) {
     const tag = heading ? 'h4' : 'h3';
     return `<article class="reading-card">
         ${item.context ? `<small>${escape(item.context)}</small>` : ''}
         <${tag}>${escape(item.title)}</${tag}>
-        ${item.image ? `<img src="${escape(item.image.src)}" alt="${escape(item.image.alt)}" loading="lazy">` : ''}
+        ${item.image ? mediaLink(item.image, 'Abrir certificado em PDF') : ''}
         ${item.highlight ? `<strong class="distinction">✦ ${escape(item.highlight)}</strong>` : ''}
         ${item.description ? `<p>${escape(item.description)}</p>` : ''}
         ${item.contribution ? `<p><strong>Minha contribuição</strong><br>${escape(item.contribution)}</p>` : ''}
@@ -147,7 +156,7 @@ function sticker(art) {
 function gallery(items) {
     return `<div class="pinboard">${items.map(item => `
         <figure>
-            <div class="print">${sticker(item.art)}</div>
+            ${mediaLink(item.image)}
             <figcaption><strong>${escape(item.title)}</strong>${escape(item.caption)}</figcaption>
         </figure>`).join('')}</div>`;
 }
