@@ -1,4 +1,57 @@
-# Arte a produzir depois do Marco B
+# Recursos visuais do Marco G
+
+O caderninho mantém os adesivos SVG. No painel do mural, as fotos de
+Bragantec, Faculdade de Tecnologia e ASAS estão em `assets/memories/`.
+A foto do pôster fica em `assets/projects/kidsegura/poster.jpg`.
+O mural e a seção Conquistas compartilham `assets/awards/femic-2024.png`,
+prévia renderizada do certificado original `assets/awards/femic-2024.pdf`.
+O enquadramento das miniaturas é definido em CSS.
+
+## Marco F
+
+As teclas, as notas decorativas e o cristal são vetoriais. A rotação usa
+projeção calculada em tempo real. Os arquivos PNG propostos na tabela
+não são dependências da beta. Para trocar a arte das teclas, mantenha a
+projeção dos vértices de cada posição para preservar a área musical.
+
+## Pose sentada provisória
+
+O grupo `#lap` complementa o rosto frontal do SVG mesmo quando a folha de
+caminhada está cadastrada. Para uma futura substituição, preparar
+`naju-sentada.png` em RGBA transparente, 160 × 120 px, dois quadros
+horizontais de 80 × 120 px (olhos abertos, piscada), sem sofá, sombra
+ou cristal. Usar escala 0,6 e âncora (40, 114) entre os sapatos, na posição
+(271, 490) da cena. Desenhar a barra sobre os joelhos, pernas dobradas
+e mãos no colo. A integração desse arquivo ainda será necessária.
+
+## Personagem jogável — folha opcional
+
+O desenho provisório de `js/scene.js` funciona sem imagens externas. A frente
+preserva o rosto da beta, os perfis usam espelhamento e as costas têm uma
+camada de cabelo própria. O retrato do tutorial permanece separado.
+
+| Parâmetro | Valor |
+| --- | --- |
+| Nome previsto | `naju.png`, PNG RGBA transparente, sem sombra e sem cristal |
+| Folha | 640 × 480 px, 8 colunas × 4 linhas, sem margem nem espaçamento |
+| Quadro | 80 × 120 px, escala 0,6, exibido em 48 × 72 unidades |
+| Âncora | (40, 114) medida do canto superior esquerdo de cada quadro, entre os pés |
+| Linhas de cima para baixo | Frente, esquerda, direita, costas |
+| Colunas 1 e 2 | Repouso com olhos abertos e piscada. Nas costas, repetir o repouso |
+| Colunas 3 a 8 | Caminhada cíclica, três fases por passo, alternando o pé de apoio |
+
+Quando a folha existir, registre a chave `character` em `sprites` com `src`
+apontando para o arquivo real e `sheet: true`. O recorte usa `viewBox`.
+Em caso de falha de carregamento, o SVG permanece disponível. A respiração
+por deslocamento do tronco pertence ao SVG. Na folha, o repouso usa apenas
+os dois quadros indicados. Ajustes de ritmo e escala ficam em `characterConfig`.
+
+## Arte do Marco D
+
+A beta usa arte vetorial em `js/scene.js`, incluindo a estação completa,
+as estantes, o mural, o órgão, o terminal, as mesas, o sofá e os acessórios.
+O catálogo opcional continua vazio. Os PNGs listados abaixo são sugestões
+para substituições futuras e não são necessários para executar a beta.
 
 Esta lista é uma proposta de produção. Nenhum dos PNGs abaixo existe ainda.
 A referência é o espaço lógico de 1000 × 600 do SVG. As dimensões em pixels
@@ -7,12 +60,12 @@ Salvo indicação, usar PNG transparente, vista 2.5D levemente elevada,
 âncora no centro da base e um quadro por arquivo. Cada nome separado por
 vírgula corresponde a um arquivo independente.
 
-## Chaves do catálogo no Marco B
+## Chaves do catálogo
 
 | Grupo | Chaves de `js/sprites.js` |
 | --- | --- |
-| Ambiente | `background`, `walls`, `window`, `floor` |
-| Decoração | `plant` (três vasos), `rug`, `butterfly` |
+| Ambiente | `background`, `walls`, `window`, `floor`, `lights`, `ivy` |
+| Decoração | `plant` (três vasos), `rug`, `butterfly`, `coffeeTable`, `sofa` |
 | Estantes, computador e mural | `formation`, `awards`, `projects`, `memories` |
 | Terminal, espelho e porta-retrato | `skills`, `mirror`, `about` |
 | Caderno, celular, pasta e órgão | `hobbies`, `contact`, `resume`, `organ` |
@@ -34,15 +87,19 @@ mesinha e a moldura provisórias. Para separar novos móveis e enfeites,
 crie grupos independentes na etapa de composição correspondente.
 Os nomes de arquivos abaixo são sugestões, não entradas ativas.
 
+## Recursos implementados no Marco C
+
+Piso, parede, rodapé, cortinas, céu, cidade, lua, estrelas, luminárias,
+folhagens, tapete, reflexos e sombras são gerados em SVG por
+`js/environment.js`. Não exigem PNGs adicionais. A chave `lights` reúne
+pendentes e cordão luminoso. A chave `ivy` agrupa os ramos suspensos.
+As sombras e os reflexos são separados das imagens para manter o
+posicionamento relativo à cena. A lista abaixo descreve arte futura.
+
 ## Produção futura
 
 | Marco e uso | Arquivo proposto | Tamanho | Exceções e animação |
 | --- | --- | --- | --- |
-| C · fundo noturno | ceu.png | 320 × 180 | Frontal, opaco, canto superior esquerdo |
-| C · arquitetura | paredes.png, piso.png | 1000 × 600 | Canto superior esquerdo, piso em perspectiva |
-| C · janela esquerda | janela.png | 320 × 200 | Frontal, centro vazado |
-| C · iluminação da janela | lua.png, estrela.png | 64 × 64, 8 × 8 | Frontais, centro, estrela com 4 quadros |
-| C · luzes no chão | luz.png, sombra.png | 160 × 64 | Centro |
 | D · projetos à esquerda | mesa-pc.png, cadeira.png | 246 × 176, 96 × 120 | Dois monitores na mesa |
 | D · formação e conquistas | livros.png, trofeus.png | 140 × 204, 144 × 150 | Troféus com certificados |
 | D · experiências na parede | mural.png | 208 × 140 | Frontal, centro |

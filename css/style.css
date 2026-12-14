@@ -7,6 +7,8 @@
     --lav: #D8C5FA;
     --white: #F8F5FF;
     --muted: #bcb0ce;
+    /* Fontes locais para leitura, sem depender de serviços externos. */
+    --reading-font: Inter, system-ui, "Segoe UI", Arial, sans-serif;
     color-scheme: dark;
 }
 
@@ -120,7 +122,7 @@ button:disabled {
 
 .brand {
     color: var(--white);
-    font-size: clamp(22px, 2.35vw, 40px);
+    font-size: clamp(20px, 2.15vw, 38px);
     text-decoration: none;
     white-space: nowrap;
     text-shadow: 0 2px #704579;
@@ -319,10 +321,36 @@ body:has(.tutorial[open], .intro:not([hidden])) :is(.game-footer, .hint, .dpad) 
     filter: url(#bright);
 }
 
-.crystal-spin {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: spin 2.8s linear infinite;
+.twinkle {
+    animation: twinkle 4.8s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .42; }
+    50% { opacity: 1; }
+}
+
+/* A pose sentada reutiliza o rosto, o cabelo e o colar do SVG. */
+#avatar[data-state="sitting"] :is([data-foot], [data-arm], #dress, .character-sheet),
+#player:has([data-state="sitting"]) #foot-shadow {
+    display: none;
+}
+
+#avatar[data-state="sitting"] :is(#lap, .sprite-fallback) {
+    display: inline;
+}
+
+#notes text {
+    font: bold 17px serif;
+    fill: #fff0fe;
+    stroke: #713892;
+    stroke-width: 2px;
+    paint-order: stroke;
+    animation: music-rise .75s ease-out forwards;
+}
+
+@keyframes music-rise {
+    to { transform: translate(8px, -32px); opacity: 0; }
 }
 
 .crystal-float {
@@ -695,9 +723,16 @@ dialog::backdrop {
 
 .panel {
     width: 760px;
+    scroll-padding-top: 96px;
+    overscroll-behavior: contain;
 }
 
 .panel-top {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--surface);
+    box-shadow: 0 -20px var(--surface);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -707,8 +742,12 @@ dialog::backdrop {
     gap: 10px;
 }
 
+#professional, #professional .eyebrow, .panel {
+    font-family: var(--reading-font);
+}
+
 .panel-top h2 {
-    font: 700 26px var(--pixel);
+    font: 700 26px var(--reading-font);
     margin: 0;
 }
 
@@ -720,20 +759,595 @@ dialog::backdrop {
     color: var(--muted);
 }
 
-.scrap {
-    background: #eee2fa;
-    color: #352644;
-    padding: 20px;
+/* Leitura compartilhada. As regras ficam restritas aos painéis. */
+[data-reading] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font: 1rem/1.62 var(--reading-font);
+}
+
+[data-reading] h3, .quick-view-header h2 {
+    color: var(--white);
+    line-height: 1.2;
+}
+
+[data-reading] h3 {
+    font-size: 1.45rem;
+    margin: 1.2em 0 .65em;
+}
+
+[data-reading] p {
+    color: #e2dcec;
+    margin: .6em 0;
+    max-width: 68ch;
+}
+
+.profile {
+    border-left: 3px solid var(--accent);
+    padding-left: 1em;
+}
+
+.reading-grid, .pinboard {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.reading-card {
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid #624f81;
+    padding: clamp(15px, 2vw, 24px);
+}
+
+.reading-card :is(h3, h4) {
+    color: var(--lav);
+    margin: 0 0 .55em;
+}
+
+.reading-card h4 {
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+
+.reading-card small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: .55rem;
+}
+
+.reading-card img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+/* Projetos — uma página por vez nos dois modos de leitura. */
+.project-menu, .project-dots, .project-pager, .project-page footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-menu, .project-page footer {
+    flex-wrap: wrap;
+}
+
+.project-menu button, .project-pager button, .project-page footer a {
+    font-size: .92rem;
+    line-height: 1.3;
+    font-weight: 600;
+    padding: 10px 13px;
+    border-radius: 8px;
+    min-height: 44px;
+}
+
+.project-menu button {
+    border-color: transparent;
+}
+
+.project-menu [aria-current] {
+    background: var(--lav);
+    color: var(--bg);
+    box-shadow: inset 0 -3px var(--accent);
+}
+
+.project-page {
+    margin: 16px 0;
+    padding: clamp(15px, 3vw, 26px);
+    border-radius: 12px;
+    background: linear-gradient(150deg, #302641, var(--bg) 58%);
+    border: 1px solid #624f81;
+    animation: project-in .2s ease-out;
+}
+
+@keyframes project-in {
+    from { opacity: .6; transform: translateY(4px); }
+}
+
+.project-page small {
+    color: var(--lav);
+    font-size: .9rem;
+}
+
+.project-page h3 {
+    margin: .3em 0;
+    color: var(--white);
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+
+.project-page h4 {
+    margin: 1.1rem 0 .3rem;
+    color: var(--lav);
+}
+
+.project-page p, .project-page .tags {
+    margin: .3rem 0 0;
+}
+
+.project-work {
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+}
+
+.project-page footer {
+    margin-top: 20px;
+}
+
+.project-page footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    gap: 8px;
+}
+
+.project-page footer a:first-child {
+    color: var(--white);
+    border: 1px solid var(--accent);
+    text-decoration: none;
+    border-radius: 24px;
+}
+
+.project-page footer a:first-child:hover {
+    background: #503969;
+}
+
+.project-media {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.project-media figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.project-media :is(video, img) {
+    display: block;
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.project-media figcaption {
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+.project-pager {
+    justify-content: space-between;
+    font-variant-numeric: tabular-nums;
+}
+
+.project-pager button {
+    border-radius: 24px;
+}
+
+.project-dots {
+    justify-content: center;
+    gap: 0;
+}
+
+.project-dots button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.project-dots button::before {
+    content: "";
+    border-radius: 50%;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+}
+
+.project-dots :is(button:hover, [aria-current])::before {
+    background: var(--white);
+    box-shadow: 0 0 0 3px #9674d466;
+}
+
+@media (max-width: 600px) {
+    .project-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-menu button, .project-pager button, .project-page footer a {
+        padding: 7px;
+        font-size: .85rem;
+    }
+
+    .project-pager {
+        font-size: .86rem;
+        gap: 4px;
+    }
+}
+
+.distinction {
+    color: #f2d6a5;
+}
+
+.tags, .courses {
+    list-style: none;
+    padding: 0;
+    margin: 1em 0 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tags li {
+    background: #302641;
     border-radius: 5px;
-    box-shadow: inset 0 0 0 2px #a389c6;
+    padding: 3px 9px;
+    font-size: .875rem;
 }
 
-.scrap h3 {
-    color: #503672;
+.courses li, .channels a {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: .8em;
+    border-bottom: 1px solid #665780;
 }
 
-.scrap p {
-    color: #352644;
+.courses strong {
+    white-space: nowrap;
+    color: var(--lav);
+}
+
+.reading-card a {
+    display: inline-block;
+    margin-top: 1em;
+}
+
+.channels {
+    margin-top: 1.5em;
+}
+
+[data-reading="contact"] .channels {
+    margin: 0 auto;
+    padding: 18px 16px 32px;
+    max-width: 350px;
+    background: linear-gradient(150deg, #362851, var(--bg) 70%);
+    border: 4px solid #8c75b7;
+    border-radius: 34px;
+    text-align: center;
+}
+
+[data-reading="contact"] .channels::before {
+    content: "";
+    display: block;
+    margin: 0 auto 24px;
+    width: 65px;
+    height: 6px;
+    border-radius: 4px;
+    background: var(--bg);
+}
+
+.initials {
+    margin: auto;
+    width: 68px;
+    border-radius: 50%;
+    font: 700 28px/68px var(--reading-font);
+    background: var(--lav);
+    color: var(--surface);
+}
+
+.channels a {
+    margin-top: 10px;
+    background: #302641;
+    border-radius: 10px;
+    color: var(--white);
+}
+
+.channels a:hover {
+    background: #503969;
+}
+
+/* Currículo público. Os links ficam acessíveis mesmo sem leitor incorporado. */
+.panel:has(.resume-document) {
+    width: min(1120px, 96vw);
+    max-width: 96vw;
+    max-height: 96dvh;
+}
+
+.quick-body[data-reading="resume"] {
+    max-width: none;
+}
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.resume-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.resume-actions a:hover {
+    border-color: var(--white);
+    text-decoration: underline;
+}
+
+.resume-document {
+    display: block;
+    width: 100%;
+    height: 72vh;
+    height: max(300px, 96dvh - 190px);
+    border: 8px solid var(--bg);
+    border-radius: 8px;
+    background: white;
+}
+
+.resume-document p {
+    color: var(--surface);
+    padding: 1em;
+}
+
+@media (max-width: 440px) {
+    .resume-actions a { flex: 1 1 100%; }
+}
+
+/* Álbum de papel com lombada, fita e marcador. */
+.journal {
+    margin: 8px 4px;
+    outline-offset: 5px;
+}
+
+.journal:focus-visible, #quick-title:focus-visible {
+    outline: 2px solid var(--lav);
+}
+
+.spread {
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 9px solid #b99cde;
+    border-radius: 15px;
+    box-shadow: 0 5px #755791, 0 10px 14px #100e1777;
+    background: #e7d7fa;
+    color: #54396b;
+}
+
+.paper {
+    position: relative;
+    min-height: clamp(260px, 32vw, 355px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px clamp(14px, 3vw, 38px);
+    border-radius: 8px;
+    background: #fcf7ec;
+}
+
+.cover-art {
+    border-right: 2px solid #b398c8;
+    box-shadow: inset -15px 0 16px -15px #9f7aa9;
+}
+
+.cover-art::before {
+    content: "✦  ·  ✧";
+    position: absolute;
+    top: 8%;
+    left: 10%;
+    color: #9461a5;
+    transform: rotate(-12deg);
+}
+
+.cover-art::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: 12%;
+    width: 18px;
+    height: 40px;
+    background: #be779e;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+}
+
+.cover-art h3 {
+    margin: .7em 0 .45em;
+    color: #54396b;
+    font-size: clamp(22px, 2.4vw, 30px);
+}
+
+.sticker {
+    width: 88px;
+    max-width: 70%;
+    fill: #eda6c4;
+    stroke: #502d64;
+    transform: rotate(-9deg);
+    filter: drop-shadow(2px 3px 0 white) drop-shadow(1px 2px 1px #5b3f6b55);
+}
+
+.entry {
+    background: repeating-linear-gradient(transparent 0 28px, #ac8cc52b 28px 29px), #fcf7ec;
+    box-shadow: inset 16px 0 15px -14px #a080ac;
+    animation: open-page .24s ease-out;
+    transform-origin: left;
+}
+
+.entry p {
+    font: italic 1.18rem/1.55 Georgia, serif;
+    color: #54396b;
+}
+
+.entry small {
+    margin-top: 14px;
+}
+
+@keyframes open-page {
+    from { opacity: .5; transform: perspective(800px) rotateY(-12deg); }
+}
+
+.page-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    gap: 6px;
+}
+
+.page-controls button {
+    padding: 10px;
+    min-height: 44px;
+    font: 18px var(--reading-font);
+}
+
+.page-controls [aria-disabled="true"] {
+    color: var(--muted);
+    background: var(--surface);
+    cursor: default;
+}
+
+/* Cartões ilustrados presos a um mural de cortiça. */
+.pinboard {
+    background: radial-gradient(#52345544 1px, transparent 1px) 0 0 / 7px 7px, #925f6b;
+    border: 6px solid #64425e;
+    padding: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+    gap: 22px;
+}
+
+.pinboard figure {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 18px;
+    background: #fff7e9;
+    box-shadow: 2px 5px 5px #29163266;
+    color: #40274b;
+    transform: rotate(-1.5deg);
+}
+
+.pinboard figure::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 36%;
+    width: 28%;
+    height: 20px;
+    background: #e7d1f4dd;
+    transform: rotate(-6deg);
+}
+
+.memory-link {
+    display: block;
+}
+
+.memory-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pinboard .memory-link img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: white;
+}
+
+.pinboard img[src$="faculdade-tecnologia.jpg"] {
+    object-position: center 34%;
+}
+
+.pinboard img[src$="poster.jpg"] {
+    object-position: center 22%;
+}
+
+/* Exibe o documento inteiro, sem recortar o título ou o QR de validação. */
+.pinboard .memory-link[href$=".pdf"] img {
+    object-fit: contain;
+}
+
+[data-reading="awards"] .reading-card a {
+    display: block;
+}
+
+[data-reading="awards"] .reading-card a span,
+[data-reading="awards"] .reading-card a:not(.memory-link) {
+    display: block;
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.pinboard figure:nth-child(even) {
+    transform: rotate(2deg);
+    background: #fff0be;
+}
+
+.pinboard figcaption {
+    padding: 10px 4px 0;
+    font-size: .94rem;
+}
+
+.pinboard strong {
+    display: block;
+    font: bold 1.2rem/1.2 var(--reading-font);
+    margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+    .panel { padding: 12px; }
+    .spread { grid-template-columns: 1fr; border-width: 6px; }
+    .paper { min-height: 0; padding: 20px 14px; }
+    .cover-art { border: 0; border-bottom: 2px solid #b398c8; box-shadow: none; }
+    .entry { box-shadow: inset 0 12px 12px -12px #a080ac; }
+    .cover-art .sticker { width: 60px; }
+    .page-controls button { font-size: 15px; padding: 6px; }
+    .page-controls { font-size: 14px; }
+    .quick-tab, .quick-view, .quick-sidebar { min-width: 0; overflow-wrap: anywhere; }
+    .quick-tab-icon { display: none; }
 }
 
 .piano {
@@ -882,38 +1496,6 @@ dialog::backdrop {
     margin: 0 0 1em;
 }
 
-.quick-block {
-    padding: 17px 0;
-    border-bottom: 1px solid #9674d433;
-}
-
-.quick-block:first-child {
-    padding-top: 0;
-}
-
-.quick-block:last-child {
-    border-bottom: 0;
-}
-
-.quick-block h3 {
-    margin: 0 0 8px;
-    font-size: 19px;
-    color: var(--lav);
-}
-
-.quick-block p {
-    margin: 0 0 10px;
-}
-
-.quick-block p:last-child {
-    margin-bottom: 0;
-}
-
-.tech {
-    color: var(--muted);
-    font-size: 14px;
-}
-
 /* 07 — Animações */
 
 @keyframes spin {
@@ -973,6 +1555,17 @@ dialog::backdrop {
     }
 }
 
+@media (max-width: 900px) {
+    .brand {
+        white-space: normal;
+        text-wrap: balance;
+        line-height: 1.06;
+    }
+    .hud nav {
+        flex-shrink: 0;
+    }
+}
+
 @media (max-width: 700px) {
     #quick span, #quick::after, .brand::before, .brand::after {
         display: none;
@@ -984,7 +1577,7 @@ dialog::backdrop {
         padding: 0;
     }
     .brand {
-        font-size: clamp(16px, 4.6vw, 22px);
+        font-size: clamp(14px, 4vw, 21px);
     }
     .tutorial[open] {
         padding: 0;
