@@ -7,6 +7,8 @@
     --lav: #D8C5FA;
     --white: #F8F5FF;
     --muted: #bcb0ce;
+    /* Fontes locais para leitura, sem depender de serviços externos. */
+    --reading-font: Inter, system-ui, "Segoe UI", Arial, sans-serif;
     color-scheme: dark;
 }
 
@@ -740,8 +742,12 @@ dialog::backdrop {
     gap: 10px;
 }
 
+#professional, #professional .eyebrow, .panel {
+    font-family: var(--reading-font);
+}
+
 .panel-top h2 {
-    font: 700 26px var(--pixel);
+    font: 700 26px var(--reading-font);
     margin: 0;
 }
 
@@ -757,11 +763,10 @@ dialog::backdrop {
 [data-reading] {
     min-width: 0;
     overflow-wrap: anywhere;
-    font: 1rem/1.62 system-ui, sans-serif;
+    font: 1rem/1.62 var(--reading-font);
 }
 
 [data-reading] h3, .quick-view-header h2 {
-    font-family: var(--pixel);
     color: var(--white);
     line-height: 1.2;
 }
@@ -891,7 +896,7 @@ dialog::backdrop {
     margin: auto;
     width: 68px;
     border-radius: 50%;
-    font: 700 28px/68px var(--pixel);
+    font: 700 28px/68px var(--reading-font);
     background: var(--lav);
     color: var(--surface);
 }
@@ -905,6 +910,63 @@ dialog::backdrop {
 
 .channels a:hover {
     background: #503969;
+}
+
+/* Currículo público. Os links ficam acessíveis mesmo sem leitor incorporado. */
+.panel:has(.resume-document) {
+    width: min(1120px, 96vw);
+    max-width: 96vw;
+    max-height: 96dvh;
+}
+
+.quick-body[data-reading="resume"] {
+    max-width: none;
+}
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.resume-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.resume-actions a:hover {
+    border-color: var(--white);
+    text-decoration: underline;
+}
+
+.resume-document {
+    display: block;
+    width: 100%;
+    height: 72vh;
+    height: max(300px, 96dvh - 190px);
+    border: 8px solid var(--bg);
+    border-radius: 8px;
+    background: white;
+}
+
+.resume-document p {
+    color: var(--surface);
+    padding: 1em;
+}
+
+@media (max-width: 440px) {
+    .resume-actions a { flex: 1 1 100%; }
 }
 
 /* Álbum de papel com lombada, fita e marcador. */
@@ -1012,7 +1074,7 @@ dialog::backdrop {
 .page-controls button {
     padding: 10px;
     min-height: 44px;
-    font: 18px var(--pixel);
+    font: 18px var(--reading-font);
 }
 
 .page-controls [aria-disabled="true"] {
@@ -1078,7 +1140,7 @@ dialog::backdrop {
 
 .pinboard strong {
     display: block;
-    font: bold 1.2rem/1.2 var(--pixel);
+    font: bold 1.2rem/1.2 var(--reading-font);
     margin-bottom: 6px;
 }
 

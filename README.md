@@ -4,8 +4,28 @@
 
 Edite as informações em [js/content.js](js/content.js). O objeto `content`
 associa cada objeto interativo à sua seção. `quickOrder` define as nove
-seções do menu. O currículo reúne os mesmos dados de perfil, experiência,
-formação, conquistas, habilidades e contatos, sem exigir um PDF.
+seções do menu. A pasta da mesa e o acesso rápido usam o mesmo visualizador de currículo.
+
+## Meu currículo
+
+O arquivo público de duas páginas fica em [assets/documents/curriculo-publico.pdf](assets/documents/curriculo-publico.pdf).
+A chave `resume` de `js/content.js` define o caminho relativo ao HTML e o nome
+de download `AnaJuliaBandeiraMaximo_Curriculo.pdf`. Para atualizar o documento,
+substitua somente o arquivo público por outra versão revisada.
+
+O painel usa o leitor PDF nativo e solicita ajuste à largura. Use a rolagem
+do leitor para chegar à segunda página. **Abrir PDF** aponta para uma nova
+aba e **Baixar currículo** oferece o arquivo original. As duas ações ficam
+fora do leitor, inclusive quando o navegador não permite a incorporação.
+O aplicativo de PDF do dispositivo pode controlar o zoom e o download.
+
+No Chrome local, com o site servido sob `/portfolio/`, foram testados os
+dois acessos, o leitor nativo, a abertura em nova aba, o fechamento e o
+download. O SHA-256 do arquivo baixado coincidiu com o do original.
+O teste móvel emulado verificou o encaixe em 390 × 844 e a alternativa
+sem leitor embutido. Falta validar em aparelhos físicos e em outros leitores.
+
+## Componentes de leitura
 
 [js/panels.js](js/panels.js) cria a apresentação dos dados com
 `renderSection(root, id)`. O diálogo e a área profissional usam essa função.
@@ -29,15 +49,14 @@ página e responde a Anterior, Próxima e setas horizontais com o foco no livro.
   O LinkedIn retornou 999 no teste automático. Conferir o perfil manualmente.
 - Revisar os cinco textos do caderninho e selecionar fotos e legendas
   autorizadas para o mural. Conferir os detalhes da Bragantec.
-- Revisar datas, formação e experiências antes de divulgar. Só habilitar
-  visualização e download de PDF após aprovação de uma versão pública.
+- Revisar datas, formação e experiências antes de divulgar.
 
 ## Validação do Marco G
 
 Em Chrome sem janela, testes temporários com mapa de importação cobriram
 1366 × 850, 390 × 844 e 320 × 568. Foram verificados os 11 painéis, nove
 seções de acesso rápido sem tutorial, equivalência dos textos, cinco páginas,
-galeria, rolagem do currículo, foco do caderninho, ausência de transbordamento
+galeria, rolagem da versão anterior do currículo, foco do caderninho, ausência de transbordamento
 horizontal e bloqueio de movimento. O fechamento foi testado pelo botão e
 por `requestClose()`. O navegador sinalizou bloqueio de foco automático
 nos quadros móveis de teste. A regressão em desktop incluiu o sofá sem

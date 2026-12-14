@@ -94,7 +94,7 @@ const memories = [
     { title: 'Bragantec', caption: 'Participação na feira científica.', art: 'pen' }
 ];
 
-// A ordem dos blocos também define a leitura do currículo sem PDF.
+// Os dois modos compartilham a mesma fonte de conteúdo.
 export const content = {
     about: {
         title: 'Sobre mim', icon: '♡', summary: name,
@@ -123,17 +123,12 @@ export const content = {
         title: 'Naju além do código ♡', icon: '♫', summary: 'Meu caderninho de hobbies.', pages
     },
     resume: {
-        title: 'Currículo', icon: '▣', summary: 'Formação, experiências e competências.',
-        name, profile, contacts,
-        groups: [
-            { heading: 'Experiências', cards: experience },
-            { heading: 'Formação', cards: education },
-            { heading: 'Conquistas', cards: awards },
-            { heading: 'Habilidades', cards: skills }
-        ]
+        title: 'Meu currículo', icon: '▣', summary: 'Formação, experiências e competências.',
+        pdf: 'assets/documents/curriculo-publico.pdf',
+        download: 'AnaJuliaBandeiraMaximo_Curriculo.pdf'
     },
     contact: {
-        title: 'Contato', icon: '✉', summary: 'Meus perfis profissionais.', contacts
+        title: 'Contato', icon: '✉', summary: 'Meus perfis profissionais.', name, contacts
     },
     mirror: {
         title: 'Espelho', icon: '✧', quote: 'Apesar de tudo, ainda é você.', source: 'Undertale'

@@ -101,9 +101,35 @@ function organ(item) {
     return `<p>${escape(item.instructions)}</p><div class="piano">${keys.join('')}</div>`;
 }
 
+// O leitor nativo e as duas ações usam o mesmo arquivo, relativo ao index.html.
+function publicResume(item) {
+    const url = escape(item.pdf);
+    const alternative = '<p>Para ler o documento, use Abrir PDF ou Baixar currículo.</p>';
+    const viewer = navigator.pdfViewerEnabled === false ? alternative : `
+        <object class="resume-document" data="${url}#view=FitH" type="application/pdf"
+            aria-label="Meu currículo em PDF, duas páginas">
+            ${alternative}
+        </object>`;
+
+    return `
+        <nav class="resume-actions" aria-label="Ações do currículo">
+            <a href="${url}" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">↗</span> Abrir PDF
+            </a>
+            <a class="primary" href="${url}" download="${escape(item.download)}">
+                <span aria-hidden="true">↓</span> Baixar currículo
+            </a>
+        </nav>
+        ${viewer}`;
+}
+
 export function renderSection(root, id) {
     const item = content[id];
     root.dataset.reading = id;
+    if (item.pdf) {
+        root.innerHTML = publicResume(item);
+        return;
+    }
     if (item.pages) return notebook(root, item.pages);
     if (item.memories) {
         root.innerHTML = gallery(item.memories);
@@ -119,7 +145,6 @@ export function renderSection(root, id) {
     }
 
     root.innerHTML = `
-        ${item.name ? `<h3>${escape(item.name)}</h3>` : ''}
         ${item.profile ? `<div class="profile">${item.profile.map(p => `<p>${escape(p)}</p>`).join('')}</div>` : ''}
         ${item.groups?.map(({ heading, cards }) => `
             ${heading ? `<h3>${escape(heading)}</h3>` : ''}
@@ -128,6 +153,6 @@ export function renderSection(root, id) {
             <ul class="courses">${item.courses.map(([title, hours]) =>
                 `<li>${escape(title)} <strong>${hours} h</strong></li>`).join('')}</ul>` : ''}
         ${item.contacts ? `<nav class="channels" aria-label="Perfis profissionais">
-            ${id === 'contact' ? `<div class="initials" aria-hidden="true">AJ</div><h3>${escape(content.resume.name)}</h3>` : ''}
+            ${id === 'contact' ? `<div class="initials" aria-hidden="true">AJ</div><h3>${escape(item.name)}</h3>` : ''}
             ${links(item.contacts)}</nav>` : ''}`;
 }
