@@ -25,6 +25,108 @@ function card(item, heading) {
     </article>`;
 }
 
+// Só há galeria quando existem materiais cadastrados para publicação.
+function projectMedia(items) {
+    const figures = items.filter(file => file.src && ['image', 'video'].includes(file.type))
+        .map(file => {
+            const src = escape(file.src);
+            const caption = file.caption ? `<figcaption>${escape(file.caption)}</figcaption>` : '';
+            const media = file.type === 'video'
+                ? `<video src="${src}" controls playsinline preload="metadata"
+                    aria-label="${escape(file.caption)}"></video>`
+                : `<img src="${src}" alt="${escape(file.alt)}" loading="lazy">`;
+            return `<figure>${media}${caption}</figure>`;
+        });
+    return figures.length ? `<div class="project-media">${figures.join('')}</div>` : '';
+}
+
+function projectPage(project) {
+    const repository = { label: 'Ver repositório no GitHub', url: project.repository };
+    return `
+        <article class="project-page">
+            <header>
+                <small>${escape(project.context)} · ${project.year}</small>
+                <h3>${escape(project.title)}</h3>
+                ${project.highlight ? `<strong class="distinction">✦ ${escape(project.highlight)}</strong>` : ''}
+            </header>
+            ${projectMedia(project.media)}
+            <h4>Sobre o projeto</h4>
+            <p>${escape(project.description)}</p>
+            <h4>Objetivo</h4>
+            <p>${escape(project.objective)}</p>
+            <div class="project-work">
+                <h4>Minhas contribuições</h4>
+                <p>${escape(project.contribution)}</p>
+            </div>
+            <h4>Tecnologias utilizadas</h4>
+            <ul class="tags">${project.tech.map(t => `<li>${escape(t)}</li>`).join('')}</ul>
+            <footer>
+                ${links([repository, ...(project.links || [])])}
+                ${project.repositoryNote ? `<small>${escape(project.repositoryNote)}</small>` : ''}
+            </footer>
+        </article>`;
+}
+
+// Cada modo mantém os controles no DOM e substitui somente o projeto em leitura.
+function projectBrowser(root, projects) {
+    const buttons = compact => projects.map(({ title }, i) => `
+        <button type="button" data-project="${i}" aria-label="${escape(title)}">
+            ${compact ? '' : escape(title)}
+        </button>`).join('');
+    root.innerHTML = `
+        <nav class="project-menu" aria-label="Escolher projeto">${buttons(false)}</nav>
+        <div class="project-detail"></div>
+        <div class="project-pager">
+            <button type="button">← Anterior</button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button">Próximo →</button>
+        </div>
+        <nav class="project-dots" aria-label="Páginas dos projetos">${buttons(true)}</nav>`;
+
+    const menu = root.querySelector('.project-menu');
+    const detail = root.querySelector('.project-detail');
+    const status = root.querySelector('.project-pager span');
+    const [prev, next] = root.querySelectorAll('.project-pager button');
+    const choices = root.querySelectorAll('[data-project]');
+    let current = -1;
+
+    function select(index) {
+        if (index < 0 || index >= projects.length || current === index) return;
+        const initial = current === -1;
+        current = index;
+        detail.innerHTML = projectPage(projects[index]);
+        for (const choice of choices) {
+            if (Number(choice.dataset.project) === current) choice.setAttribute('aria-current', 'page');
+            else choice.removeAttribute('aria-current');
+        }
+        status.textContent = `${index+1} / ${projects.length}`;
+        prev.disabled = index === 0;
+        next.disabled = index === projects.length-1;
+        if (!initial) {
+            menu.children[index].focus({ preventScroll: true });
+            const panel = root.closest('dialog');
+            if (panel) panel.scrollTop = 0;
+            else menu.scrollIntoView({ block: 'nearest' });
+        }
+    }
+
+    for (const choice of choices) choice.onclick = () => select(Number(choice.dataset.project));
+    prev.onclick = () => select(current-1);
+    next.onclick = () => select(current+1);
+    menu.onkeydown = event => {
+        const focused = Number(event.target.dataset.project ?? current);
+        const destination = {
+            ArrowLeft: focused-1, ArrowRight: focused+1, Home: 0, End: projects.length-1
+        }[event.key];
+        if (!Number.isInteger(destination)) return;
+        event.preventDefault();
+        if (destination === current) menu.children[current].focus();
+        else select(destination);
+    };
+    select(0);
+}
+
+
 // Desenhos próprios de contorno para os adesivos e cartões do mural.
 const drawings = {
     butterfly: '<path d="M48 39C4 -16 0 47 25 49C5 68 39 85 48 52C57 85 91 68 71 49C96 47 92 -16 48 39Z"/><path d="M48 32V57M48 36Q44 20 38 23M48 36Q52 20 58 23M29 35L38 44M67 35L58 44" fill="none"/>',
@@ -126,6 +228,7 @@ function publicResume(item) {
 export function renderSection(root, id) {
     const item = content[id];
     root.dataset.reading = id;
+    if (item.projects) return projectBrowser(root, item.projects);
     if (item.pdf) {
         root.innerHTML = publicResume(item);
         return;

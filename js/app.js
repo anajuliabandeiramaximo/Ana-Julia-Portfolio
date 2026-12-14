@@ -61,6 +61,7 @@ function setMode(pro) {
     $('main').inert = false;
     game.hidden = pro;
     professional.hidden = !pro;
+    if (!pro) professional.querySelectorAll('[data-reading="projects"] video').forEach(video => video.pause());
     if (tutorial.open) {
         clearInterval(timer);
         clearHighlights();
@@ -258,6 +259,7 @@ panel.addEventListener('click', event => {
 });
 for (const dialog of [tutorial, panel]) {
     dialog.addEventListener('close', () => {
+        dialog.querySelectorAll('[data-reading="projects"] video').forEach(video => video.pause());
         if (active()) $('scene').focus();
     });
 }

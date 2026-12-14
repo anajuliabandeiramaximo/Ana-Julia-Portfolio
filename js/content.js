@@ -7,27 +7,42 @@ const profile = [
 ];
 
 const distinction = '1º lugar na FEMIC 2024';
+// Cada mídia recebe type, src e alt (imagem) ou caption (vídeo).
 const projects = [
     {
-        title: 'KidSegura', highlight: distinction, context: 'Iniciação científica · CEMEP · 2024',
+        title: 'KidSegura', highlight: distinction, context: 'Iniciação científica · CEMEP', year: 2024,
+        repository: 'https://github.com/anajuliabandeiramaximo/KidSegura',
+        media: [],
+        objective: 'Ajudar crianças e responsáveis a reconhecer situações de risco e a conversar sobre proteção por meio de jogos e informações acessíveis.',
         description: 'Site de conscientização e prevenção do abuso sexual infantil. O projeto reúne orientações para responsáveis e atividades educativas, como o jogo do Semáforo.',
         contribution: 'Participei da construção das interfaces, da navegação e dos jogos educativos. Também contribuí para a documentação científica e a análise dos formulários de validação e usabilidade.',
         tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Python', 'Django'],
         links: [{ label: 'Apresentação científica', url: 'https://feccif.com.br/feira-virtual-2024/ciencias-sociais-aplicadas/sa24073kidsegura-site-para-conscientizacao-e-prevencao-de-abusos-sexuais-na-infancia/' }]
     },
     {
-        title: 'FT Coin', context: 'Projeto acadêmico',
-        description: 'Projeto em Java para praticar a programação orientada a objetos.',
-        tech: ['Java']
+        title: 'FT Coin', context: 'Programação Orientada a Objetos I e II · Unicamp', year: 2026,
+        repository: 'https://github.com/RomaoVini/FTCoin-2s2026',
+        media: [],
+        description: 'Sistema acadêmico para acompanhar carteiras de moedas virtuais. A aplicação registra movimentações e apresenta relatórios de saldos, custo médio, ganhos e perdas.',
+        objective: 'Aplicar a programação orientada a objetos para representar carteiras e separar as regras do modelo das operações de armazenamento.',
+        contribution: 'Implementei o modelo Carteira, a interface CarteiraDAO e sua versão em memória. Escrevi testes do modelo e do DAO, ajustei a hierarquia das interfaces e trabalhei na conexão com o MariaDB usando o padrão Singleton.',
+        tech: ['Java', 'Apache Maven', 'MariaDB']
     },
     {
-        title: 'Acerte a Toupeira', context: 'Programação Web · Unicamp',
+        title: 'Acerte a Toupeira', context: 'Programação Web · Unicamp', year: 2026,
+        repository: 'https://github.com/YasminBetioli/Whack-a-Mole',
+        media: [],
+        objective: 'Praticar a criação de interfaces responsivas e a sincronização de eventos, pontuação e tempo em um jogo para navegador.',
         description: 'Jogo de reflexos inspirado em Whac-a-Mole. O desafio é acertar as toupeiras que aparecem no tabuleiro antes que o tempo acabe.',
-        contribution: 'Trabalhei no tabuleiro, na adaptação da interface e na lógica de níveis, pontuação, temporizador e pausa.',
+        contribution: 'Trabalhei no tabuleiro, na adaptação da interface e na lógica de níveis, pontuação, temporizador e pausa. Também ajustei a geração do tabuleiro às dimensões escolhidas e a exibição do histórico de partidas.',
         tech: ['HTML', 'CSS', 'JavaScript']
     },
     {
-        title: 'Portfólio da Naju', context: 'Projeto pessoal',
+        title: 'Portfólio da Naju', context: 'Projeto pessoal', year: 2026,
+        repository: 'https://github.com/anajuliabandeiramaximo/Ana-Julia-Portfolio',
+        repositoryNote: 'O repositório não estava acessível sem login na última verificação.',
+        media: [],
+        objective: 'Apresentar minha trajetória de duas maneiras, com exploração livre do escritório ou leitura direta pelo acesso rápido.',
         description: 'Escritório 2.5D com tutorial RPG, objetos interativos e um caminho que toca notas conforme a personagem anda.',
         contribution: 'Organizei o código em módulos e desenvolvi o projeto em etapas com Git. Integrei animações, movimento, colisões e áudio, com navegação por teclado, opção de movimento reduzido e acesso direto aos conteúdos.',
         tech: ['HTML', 'CSS', 'JavaScript', 'Web Audio API', 'SVG', 'Git']
@@ -102,7 +117,7 @@ export const content = {
     },
     projects: {
         title: 'Meus projetos', icon: '✦', summary: 'Pesquisa, programação e projetos pessoais.',
-        groups: [{ cards: projects }]
+        projects
     },
     formation: {
         title: 'Formação', icon: '✎', summary: 'Trajetória acadêmica e cursos complementares.',

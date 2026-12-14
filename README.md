@@ -29,10 +29,41 @@ sem leitor embutido. Falta validar em aparelhos físicos e em outros leitores.
 
 [js/panels.js](js/panels.js) cria a apresentação dos dados com
 `renderSection(root, id)`. O diálogo e a área profissional usam essa função.
-Em projetos, `title`, `context`, `description`, `contribution`, `highlight`
-e `tech` descrevem o trabalho. Quando houver material autorizado, use
-`image` com `src` e `alt`, e `links` com pares `label` e `url` HTTPS.
-Campos opcionais ausentes não geram botões ou avisos para visitantes.
+
+### Meus projetos
+
+O computador e o acesso rápido mostram uma página por vez, na ordem de
+`projects` em `js/content.js`. O menu superior permite acesso direto.
+Use Tab e Enter ou, no menu, as setas horizontais, Home e End. Anterior,
+Próximo e os pontos também mudam a página. Esc fecha o diálogo do jogo.
+
+Cada registro define `title`, `context`, `year`, `description`, `objective`,
+`contribution`, `tech` e `repository`. Use `highlight` para premiações e
+`links` para referências complementares com `label` e `url` HTTPS.
+As contribuições de FT Coin e Acerte a Toupeira foram conferidas no histórico
+público da conta da autora nos repositórios indicados.
+
+Adicione apenas mídias aprovadas para divulgação. Os diretórios estão
+preparados para receber os seguintes materiais sugeridos.
+
+| Projeto | Diretório | Exemplos de material |
+| --- | --- | --- |
+| KidSegura | `assets/projects/kidsegura/` | Interface e jogo educativo, sem dados de crianças |
+| FT Coin | `assets/projects/ftcoin/` | Carteira ou relatórios com dados de demonstração |
+| Acerte a Toupeira | `assets/projects/whack-a-mole/` | Tabuleiro e vídeo de partida |
+| Portfólio da Naju | `assets/projects/portfolio/` | Escritório e exploração do caminho musical |
+
+Em `media`, inclua um objeto por arquivo. Use `type` igual a `image` ou
+`video`, `src` relativo ao index.html, `alt` descritivo para cada imagem
+e `caption` para identificar o vídeo ou legendar uma captura. Prefira
+vídeos legendados quando houver fala. O vídeo tem controles nativos e
+não inicia sozinho. Com `media: []`, a galeria não ocupa espaço.
+
+No Chrome local, o menu, os controles, a seleção, os links e a ausência
+de galeria vazia foram verificados nos dois modos em 1366 × 850, 390 × 568,
+320 × 568 e 844 × 568. Também foram exercitados movimento reduzido,
+a tecla Esc e o retorno de foco. Validar reprodução e qualidade das mídias
+quando os arquivos forem fornecidos.
 
 As páginas de `pages` têm título, texto e chave de ilustração. O mural usa
 `memories`. Os desenhos SVG são decorativos. O caderninho abre na primeira
@@ -40,12 +71,11 @@ página e responde a Anterior, Próxima e setas horizontais com o foco no livro.
 
 ## Revisão pendente antes da publicação
 
-- Conferir FT Coin com o código e o histórico de autoria. Carteira, DAO,
-  implementação em memória, padrões, documentação e testes não foram
-  atribuídos individualmente. Revisar também Acerte a Toupeira com os arquivos
-  originais da disciplina. O texto atual segue o material fornecido.
-- Confirmar repositórios, demonstrações, capturas, pôster e relatório público
-  do KidSegura. A apresentação científica e o GitHub retornaram HTTP 200.
+- O GitHub respondeu HTTP 200 para KidSegura, FT Coin e Acerte a Toupeira.
+  O endereço oficial do portfólio retornou 404 sem autenticação. Conferir
+  visibilidade e endereço antes de remover o aviso em `repositoryNote`.
+- Confirmar demonstrações, capturas, pôster e relatório público
+  do KidSegura. A apresentação científica retornou HTTP 200.
   O LinkedIn retornou 999 no teste automático. Conferir o perfil manualmente.
 - Revisar os cinco textos do caderninho e selecionar fotos e legendas
   autorizadas para o mural. Conferir os detalhes da Bragantec.

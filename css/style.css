@@ -821,10 +821,175 @@ dialog::backdrop {
     border-radius: 6px;
 }
 
-[data-reading="projects"] .reading-card:first-child {
-    grid-column: 1 / -1;
-    background: linear-gradient(120deg, #382852, var(--bg));
-    border-color: var(--accent);
+/* Projetos — uma página por vez nos dois modos de leitura. */
+.project-menu, .project-dots, .project-pager, .project-page footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-menu, .project-page footer {
+    flex-wrap: wrap;
+}
+
+.project-menu button, .project-pager button, .project-page footer a {
+    font-size: .92rem;
+    line-height: 1.3;
+    font-weight: 600;
+    padding: 10px 13px;
+    border-radius: 8px;
+    min-height: 44px;
+}
+
+.project-menu button {
+    border-color: transparent;
+}
+
+.project-menu [aria-current] {
+    background: var(--lav);
+    color: var(--bg);
+    box-shadow: inset 0 -3px var(--accent);
+}
+
+.project-page {
+    margin: 16px 0;
+    padding: clamp(15px, 3vw, 26px);
+    border-radius: 12px;
+    background: linear-gradient(150deg, #302641, var(--bg) 58%);
+    border: 1px solid #624f81;
+    animation: project-in .2s ease-out;
+}
+
+@keyframes project-in {
+    from { opacity: .6; transform: translateY(4px); }
+}
+
+.project-page small {
+    color: var(--lav);
+    font-size: .9rem;
+}
+
+.project-page h3 {
+    margin: .3em 0;
+    color: var(--white);
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+
+.project-page h4 {
+    margin: 1.1rem 0 .3rem;
+    color: var(--lav);
+}
+
+.project-page p, .project-page .tags {
+    margin: .3rem 0 0;
+}
+
+.project-work {
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+}
+
+.project-page footer {
+    margin-top: 20px;
+}
+
+.project-page footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    gap: 8px;
+}
+
+.project-page footer a:first-child {
+    color: var(--white);
+    border: 1px solid var(--accent);
+    text-decoration: none;
+    border-radius: 24px;
+}
+
+.project-page footer a:first-child:hover {
+    background: #503969;
+}
+
+.project-media {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.project-media figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.project-media :is(video, img) {
+    display: block;
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.project-media figcaption {
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+.project-pager {
+    justify-content: space-between;
+    font-variant-numeric: tabular-nums;
+}
+
+.project-pager button {
+    border-radius: 24px;
+}
+
+.project-dots {
+    justify-content: center;
+    gap: 0;
+}
+
+.project-dots button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.project-dots button::before {
+    content: "";
+    border-radius: 50%;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+}
+
+.project-dots :is(button:hover, [aria-current])::before {
+    background: var(--white);
+    box-shadow: 0 0 0 3px #9674d466;
+}
+
+@media (max-width: 600px) {
+    .project-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-menu button, .project-pager button, .project-page footer a {
+        padding: 7px;
+        font-size: .85rem;
+    }
+
+    .project-pager {
+        font-size: .86rem;
+        gap: 4px;
+    }
 }
 
 .distinction {
